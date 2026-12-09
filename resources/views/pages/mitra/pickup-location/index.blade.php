@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('content')
+
     <section class="w-full">
 
         {{-- HEADER --}}
@@ -24,7 +25,7 @@
                 </div>
                 <input type="search" name="search" value="{{ request('search') }}"
                     placeholder="Cari lokasi pengambilan..."
-                    class="w-full rounded-xl border border-gray-100 bg-white py-3.5 pl-12 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-800 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-gray-300 dark:focus:ring-gray-300/10">
+                    class="w-full rounded-xl border border-gray-100 bg-white/60 py-3.5 pl-12 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-800 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-white dark:placeholder:text-gray-400 dark:focus:border-gray-300 dark:focus:ring-gray-300/10">
             </div>
             {{-- <button type="submit"
                 class="rounded-xl bg-gray-800 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500">
@@ -40,7 +41,7 @@
                         class="rounded-full border px-4 py-2 text-xs font-medium transition
                     {{ request('area') == $area
                         ? 'border-gray-800 bg-gray-800 text-white dark:border-gray-200 dark:bg-gray-200 dark:text-gray-800'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600' }}">
+                        : 'border-gray-200 bg-white/60 text-gray-600 hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600' }}">
                         {{ $area }}
                     </a>
                 @endforeach
@@ -64,7 +65,7 @@
             <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 @forelse ($recommendedLocations as $location)
                     <a href="{{ route('join-pickup-location.show', $location->id) }}"
-                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700">
+                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white/60 transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
 
                         {{-- PETA --}}
                         <div class="relative h-36 w-full overflow-hidden bg-gray-100 dark:bg-gray-600">
@@ -111,7 +112,7 @@
                     </a>
                 @empty
                     <div
-                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center dark:border-gray-600 dark:bg-gray-700">
+                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white/60 p-8 text-center dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Belum ada lokasi pengambilan yang tersedia.
                         </p>
@@ -132,7 +133,7 @@
             <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 @forelse ($suggestedLocations as $location)
                     <a href="{{ route('join-pickup-location.show', $location->id) }}"
-                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700">
+                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white/60 transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
 
                         {{-- PETA --}}
                         <div class="relative h-36 w-full overflow-hidden bg-gray-100 dark:bg-gray-600">
@@ -184,7 +185,7 @@
                     </a>
                 @empty
                     <div
-                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center dark:border-gray-600 dark:bg-gray-700">
+                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white/60 p-8 text-center dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Belum ada lokasi pengambilan lainnya.
                         </p>
@@ -205,7 +206,7 @@
             <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 @forelse ($pickupLocations as $location)
                     <a href="{{ route('join-pickup-location.show', $location->id) }}"
-                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700">
+                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white/60 transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
 
                         {{-- PETA --}}
                         <div class="relative h-36 w-full overflow-hidden bg-gray-100 dark:bg-gray-600">
@@ -259,7 +260,7 @@
                     </a>
                 @empty
                     <div
-                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center dark:border-gray-600 dark:bg-gray-700">
+                        class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white/60 p-10 text-center dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                         <p class="text-sm text-gray-500 dark:text-gray-400">
                             Tidak ada lokasi pengambilan yang ditemukan.
                         </p>

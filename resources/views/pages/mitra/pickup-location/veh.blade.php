@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
+    
     {{-- HEADER --}}
     <section class="mb-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -25,7 +26,7 @@
 
     {{-- PICKUP LOCATION INFO --}}
 
-    <section class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+    <section class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
         <div class="flex flex-col sm:flex-row">
             <div class="h-36 w-full shrink-0 p-2 sm:h-36 sm:w-56">
                 <iframe
@@ -93,7 +94,7 @@
                 </div>
 
                 <div
-                    class="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+                    class="overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="overflow-x-auto scrollbar-thin">
                         <table class="w-full min-w-[650px] text-left">
                             <thead class="border-b border-gray-100 bg-gray-50 dark:border-gray-600 dark:bg-gray-600/50">
@@ -237,7 +238,7 @@
                 </div>
 
                 <div
-                    class="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+                    class="overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[600px] text-left">
                             <thead class="border-b border-gray-100 bg-gray-50 dark:border-gray-600 dark:bg-gray-600/50">

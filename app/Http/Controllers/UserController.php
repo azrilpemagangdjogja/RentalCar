@@ -94,7 +94,7 @@ class UserController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'telp' => 'required',
             'role' => 'required',
-            'mitra_status' => 'required',
+            // 'mitra_status' => 'required',
             'password' => 'required|min:8|confirmed'
         ]);
 
@@ -170,7 +170,7 @@ class UserController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'telp' => 'required',
             'role' => 'required',
-            'mitra_status' => 'required',
+            // 'mitra_status' => 'required',
             'password' => 'nullable|min:8|confirmed',
         ]);
 

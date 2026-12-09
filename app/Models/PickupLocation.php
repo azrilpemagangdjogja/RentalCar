@@ -8,7 +8,6 @@ class PickupLocation extends Model
 {
     protected $table = "pickup_locations";
     protected $fillable = [
-        "owner_id",
         "name",
         "address",
         "latitude",
@@ -16,13 +15,23 @@ class PickupLocation extends Model
         "description",
         "status",
         "max_vehicle",
+        "storage_enabled",
+        // "main_photo",
+        // "documentary_photo_1",
+        // "documentary_photo_2",
+        // "documentary_photo_3",
+        // "documentary_photo_4",
     ];
 
     public function vehicles(){
         return $this->hasMany(Vehicle::class, "pickup_location_id");
     }
 
-    public function owner(){
-        return $this->belongsTo(User::class);
+    public function staff(){
+        return $this->hasMany(User::class, 'pickup_location_id');
+    }
+
+    public function ApprovalJoinVehicle(){
+        return $this->hasMany(ApprovalJoinVehicle::class, 'location_id');
     }
 }

@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('fee', function (Blueprint $table) {
+        Schema::create('app_payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('transaction_id')
-                ->constrained('transactions')
-                ->cascadeOnDelete()
-                ->cascadeOnUpdate();
-            $table->integer('amount');
+            $table->unsignedInteger('fee_amount');
+            $table->string('qris_photo');
+            $table->string('merchant_name');
+            $table->enum('fee_type', ['Fixed', 'Percentage']);
+            $table->enum('fee_payers', ['Customer', 'Mitra']);
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('fee');
+        Schema::dropIfExists('app_payments');
     }
 };

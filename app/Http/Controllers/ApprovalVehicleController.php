@@ -94,14 +94,14 @@ class ApprovalVehicleController extends Controller
 
         $approvalVehicle = ApprovalVehicle::findOrFail($id);
 
-        if (isset($approvalVehicle->price_amount) && isset($approvalVehicle->deposit_amount)){
-            if ( $approvalVehicle->deposit_amount - $approvalVehicle->price_amount < 10000){
-                return redirect()->back();
-            }
-        } else {
+        // if (isset($approvalVehicle->price_amount) && isset($approvalVehicle->deposit_amount)){
+        //     if ( $approvalVehicle->deposit_amount - $approvalVehicle->price_amount < 10000){
+        //         return redirect()->back();
+        //     }
+        // } else {
             $approvalVehicle->price_amount = 0;
             $approvalVehicle->deposit_amount = 0;
-        }
+        // }
 
         $vehicle = Vehicle::create([
             'owner_id' => $approvalVehicle->owner_id,
@@ -114,7 +114,7 @@ class ApprovalVehicleController extends Controller
             'type_id' => $approvalVehicle->type_id,
             'color' => $approvalVehicle->color,
             'description' => $approvalVehicle->description,
-            'fuel_type' => $approvalVehicle->fuel_type,
+            'fuel_type' => $approvalVehicle->fuel_type, 
             'seats' => $approvalVehicle->seats,
             'engine_capacity' => $approvalVehicle->engine_capacity,
             'status' => 'Active',
@@ -149,6 +149,7 @@ class ApprovalVehicleController extends Controller
         );
 
         $approvalVehicle->status = "Approved";
+        $approvalVehicle->reviewer_id = $user->id;
         $approvalVehicle->save();
 
         return redirect()->route('approval-vehicle.index')->with('success', 'Approval kendaraan berhasil dilakukan.');
@@ -228,6 +229,7 @@ class ApprovalVehicleController extends Controller
         );
 
         $approvalVehicle->status = "Rejected";
+        $approvalVehicle->reviewer_id = $user->id;
         $approvalVehicle->rejected_reason = $request->rejected_reason;
         $approvalVehicle->save();
 

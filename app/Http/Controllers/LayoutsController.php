@@ -30,6 +30,13 @@ class LayoutsController extends Controller
         ->get()->filter(function ($item){
             return $item->vehicle_count < $item->max_vehicle;
         });
+        $recommendedVehicles = Vehicle::inRandomOrder()
+            ->where('status', 'Active')
+            // ->where('pickup_location_id', '!=', 'NULL')
+            ->take(5)
+            ->get();
+        $otherVehicles = Vehicle::inRandomOrder()->where('status', 'Active')->take(6)->get();
+        $areas = RegionFilter::orderBy('name')->get();
         $vehicles = Vehicle::where('status', 'Active')->where('owner_id', $user->id)->get();
         $placedVehicles = PickupLocation::where('status', 'Active')->withCount('vehicles')->whereExists(function ($query) use ($user) {
             $query->selectRaw('1')
@@ -39,18 +46,22 @@ class LayoutsController extends Controller
         })->get()->filter(function ($item){
             return $item->vehicle_count < $item->max_vehicle;
         });
-        return view("pages.mitra.dashboard.index", compact('pickupLocations', 'vehicles', 'placedVehicles'));
+        return view("pages.mitra.dashboard.index", compact(['pickupLocations', 'vehicles', 'placedVehicles', 'recommendedVehicles', 'otherVehicles', 'areas']));
     }
     public function indexcustomer(){
 
         $recommendedVehicles = Vehicle::inRandomOrder()
             ->where('status', 'Active')
-            ->where('pickup_location_id', '!=', 'NULL')
+            // ->where('pickup_location_id', '!=', 'NULL')
             ->take(5)
             ->get();
         $otherVehicles = Vehicle::inRandomOrder()->where('status', 'Active')->take(6)->get();
         $vehicles = Vehicle::inRandomOrder()->where('status', 'Active')->get();
         $areas = RegionFilter::orderBy('name')->get();
         return view("pages.customer.dashboard.index", compact(['recommendedVehicles', 'otherVehicles', 'vehicles', 'areas']));
+    }
+
+    public function indexstaff(){
+        return view('pages.staff.dashboard.index');
     }
 }

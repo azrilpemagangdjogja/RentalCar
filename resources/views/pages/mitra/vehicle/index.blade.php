@@ -10,7 +10,7 @@
                     penempatannya dengan mudah.</p>
             </div>
             <a href="{{ route('vehicle.create') }}"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white sm:w-auto">
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60 sm:w-auto">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                     stroke="currentColor" class="h-5 w-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
@@ -23,7 +23,7 @@
     {{-- SUMMARY --}}
 
     <section class="mb-6 hidden sm:grid gap-3 grid-cols-4">
-        <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700 sm:p-5">
+        <div class="rounded-2xl border border-gray-100 bg-white/60 p-4 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-5">
             <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Total Kendaraan</p>
             <div class="mt-2 flex items-end justify-between gap-3">
                 <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $vehicles->count() }}</p>
@@ -37,7 +37,7 @@
                 </div>
             </div>
         </div>
-        <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700 sm:p-5">
+        <div class="rounded-2xl border border-gray-100 bg-white/60 p-4 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-5">
             <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Kendaraan Aktif</p>
             <div class="mt-2 flex items-end justify-between gap-3">
                 <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $vehiclesActive }}</p>
@@ -50,7 +50,7 @@
                 </div>
             </div>
         </div>
-        <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700 sm:p-5">
+        <div class="rounded-2xl border border-gray-100 bg-white/60 p-4 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-5">
             <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Belum Aktif</p>
             <div class="mt-2 flex items-end justify-between gap-3">
                 <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $vehiclesInActive }}</p>
@@ -63,7 +63,7 @@
                 </div>
             </div>
         </div>
-        <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700 sm:p-5">
+        <div class="rounded-2xl border border-gray-100 bg-white/60 p-4 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-5">
             <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Ditempatkan</p>
             <div class="mt-2 flex items-end justify-between gap-3">
                 <p class="text-2xl font-bold text-gray-800 dark:text-white">
@@ -92,7 +92,7 @@
                         d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
                 </svg>
                 <input type="search" name="search" value="{{ request('search') }}" placeholder="Cari kendaraan..."
-                    class="w-full rounded-2xl border border-gray-100 bg-white py-4 pl-12 pr-4 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-gray-300 focus:ring-0 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-50 dark:placeholder:text-gray-400">
+                    class="w-full rounded-2xl border border-gray-100 bg-white/60 py-4 pl-12 pr-4 text-sm text-gray-700 outline-none placeholder:text-gray-400 focus:border-gray-300 focus:ring-0 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-50 dark:placeholder:text-gray-400">
             </div>
             <div class="mt-3 flex gap-2 overflow-x-auto scrollbar-none pb-1">
                 <a href="{{ route('vehicle.index') }}"
@@ -100,18 +100,18 @@
                     Semua
                 </a>
                 <input type="submit" name="active" value="Aktif"
-                    class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                    class="shrink-0 rounded-xl bg-white/60 px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600">
                 <input type="submit" name="inactive" value="Tidak Aktif"
-                    class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                    class="shrink-0 rounded-xl bg-white/60 px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600">
                 <input type="submit" name="unassigned" value="Belum Ditempatkan"
-                    class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                    class="shrink-0 rounded-xl bg-white/60 px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600">
 
                 {{-- <a href="#"
-                    class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                    class="shrink-0 rounded-xl bg-white/60 px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600">
                     Tidak Aktif
                 </a>
                 <a href="#"
-                    class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                    class="shrink-0 rounded-xl bg-white/60 px-4 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300 dark:hover:bg-gray-600">
                     Belum Ditempatkan
                 </a> --}}
             </div>
@@ -132,7 +132,7 @@
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             @forelse($vehicles as $item)
                 <div
-                    class="group overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+                    class="group overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <a href="{{ route('vehicle.show', $item->id) }}" class="block">
                         <div class="relative aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-600">
                             @if ($item->profile)
@@ -197,7 +197,7 @@
                             Lihat
                         </a>
                         <a href="{{ route('vehicle.edit', $item->id) }}"
-                            class="flex flex-1 items-center justify-center rounded-xl bg-gray-800 py-2 text-[10px] font-semibold text-white transition hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">
+                            class="flex flex-1 items-center justify-center rounded-xl bg-gray-800 py-2 text-[10px] font-semibold text-white transition hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60">
                             Edit
                         </a>
                     </div>
@@ -205,7 +205,7 @@
             @empty
                 <div class="col-span-full rounded-2xl bg-gray-50 p-8 text-center dark:bg-gray-800">
                     <div
-                        class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-300">
+                        class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-400 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-300">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                             stroke="currentColor" class="h-6 w-6">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -215,7 +215,7 @@
                     <p class="mt-3 text-sm font-medium text-gray-600 dark:text-gray-300">Belum ada kendaraan</p>
                     <p class="mt-1 text-xs text-gray-400">Tambahkan kendaraan untuk mulai mengelola armadamu.</p>
                     <a href="{{ route('vehicle.create') }}"
-                        class="mt-4 inline-flex items-center gap-2 rounded-xl bg-gray-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">
+                        class="mt-4 inline-flex items-center gap-2 rounded-xl bg-gray-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                             stroke="currentColor" class="h-4 w-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />

@@ -95,17 +95,17 @@ class ApprovalJoinVehicleController extends Controller
         $vehicleCount = Vehicle::where('pickup_location_id', $approvement->location_id)->count();
         $pickupLocationCount = PickupLocation::where('id', $approvement->location_id)->first();
         if ($approvement->category == "In") {
-            if ($vehicleCount >= $pickupLocationCount->max_vehicle) {
-                return redirect()->back()->with('error', 'Kapasitas lokasi pengambilan sudah penuh. Tidak dapat menyetujui kendaraan.');
-            }
+            // if ($vehicleCount >= $pickupLocationCount->max_vehicle) {
+            //     return redirect()->back()->with('error', 'Kapasitas lokasi pengambilan sudah penuh. Tidak dapat menyetujui kendaraan.');
+            // }
 
             $vehicle = Vehicle::where('owner_id', $approvement->applicant_id)->where('id', $approvement->vehicle_id);
             $approvement->update([
                 "viewer_id" => $user->id,
-                "viewer_name" => $user->name,
-                "viewer_email" => $user->name,
-                "viewer_profile" => $user->profile,
-                "viewer_telp" => $user->telp,
+                // "viewer_name" => $user->name,
+                // "viewer_email" => $user->name,
+                // "viewer_profile" => $user->profile,
+                // "viewer_telp" => $user->telp,
                 "status" => "Approved",
             ]);
             $vehicle->update([
@@ -120,10 +120,10 @@ class ApprovalJoinVehicleController extends Controller
             $vehicle = Vehicle::where('owner_id', $approvement->applicant_id)->where('id', $approvement->vehicle_id);
             $approvement->update([
                 "viewer_id" => $user->id,
-                "viewer_name" => $user->name,
-                "viewer_email" => $user->name,
-                "viewer_profile" => $user->profile,
-                "viewer_telp" => $user->telp,
+                // "viewer_name" => $user->name,
+                // "viewer_email" => $user->name,
+                // "viewer_profile" => $user->profile,
+                // "viewer_telp" => $user->telp,
                 "status" => "Approved",
             ]);
             $vehicle->update([

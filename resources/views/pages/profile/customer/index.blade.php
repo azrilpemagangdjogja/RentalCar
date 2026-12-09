@@ -24,7 +24,7 @@
 
         <section class="mb-6">
             <div
-                class="group block rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                class="group block rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                 <div class="flex items-center gap-4 sm:gap-5">
 
                     @if ($user->profile)
@@ -101,7 +101,7 @@
 
                 @if (($user->mitra_status ?? 'Unverified') === 'Verified')
                     <a href="{{ route('vehicle.index') }}"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -119,7 +119,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -139,7 +139,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-200">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -157,7 +157,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-200">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -175,7 +175,7 @@
                     </a>
                 @else
                     <a href="{{ route('mitra-identity.index') }}"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -193,7 +193,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -211,7 +211,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-200">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -229,7 +229,7 @@
                     </a>
 
                     <a href="#"
-                        class="group rounded-2xl border border-gray-100 bg-white p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group rounded-2xl border border-gray-100 bg-white/60 p-4 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-700 dark:bg-gray-600 dark:text-gray-200">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -271,7 +271,7 @@
                 </a>
             </div>
 
-            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
 
                 <a href="#"
                     class="block border-b border-gray-100 p-4 transition last:border-b-0 hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-600/50 sm:p-5">
@@ -425,7 +425,7 @@
                 </p>
             </div>
 
-            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
 
                 <a href="#"
                     class="flex items-center gap-4 border-b border-gray-100 p-4 transition hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-600/50">

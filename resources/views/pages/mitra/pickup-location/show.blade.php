@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
-@section('content') <section class="w-full">
+@section('content')
+    
+    <section class="w-full">
 
         {{-- HEADER --}}
 
@@ -29,7 +31,7 @@
         {{-- LOCATION IDENTITY --}}
 
         <section
-            class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+            class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
             <div class="flex flex-col sm:flex-row">
                 <div class="h-36 w-full shrink-0 p-2 sm:h-36 sm:w-56">
                     <iframe
@@ -69,7 +71,7 @@
 
             {{-- TOTAL VEHICLES --}}
 
-            <div class="rounded-2xl bg-white p-5 dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 p-5 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-medium text-gray-400 dark:text-gray-400">
@@ -96,7 +98,7 @@
 
             {{-- ACTIVE VEHICLES --}}
 
-            <div class="rounded-2xl bg-white p-5 dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 p-5 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-medium text-gray-400 dark:text-gray-400">
@@ -122,7 +124,7 @@
 
             {{-- CAPACITY --}}
 
-            <div class="rounded-2xl bg-white p-5 dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 p-5 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-medium text-gray-400 dark:text-gray-400">
@@ -149,7 +151,7 @@
 
             {{-- TRANSACTION --}}
 
-            <div class="rounded-2xl bg-white p-5 dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 p-5 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-medium text-gray-400 dark:text-gray-400">
@@ -195,13 +197,13 @@
             <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
                 @forelse ($vehicles as $vehicle)
                     <a href="{{ route('vehicles.show', $vehicle->id) }}"
-                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500">
+                        class="group overflow-hidden rounded-2xl border border-gray-100 bg-white/60 transition hover:border-gray-300 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:hover:border-gray-500">
                         <div class="relative aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-600">
                             <img src="{{ asset('storage/' . $vehicle->profile) }}"
                                 alt="{{ $vehicle->brand }} {{ $vehicle->model }}"
                                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
                             <span
-                                class="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2 py-1 text-[9px] font-semibold text-gray-700 backdrop-blur dark:bg-gray-800/90 dark:text-gray-200">
+                                class="absolute left-2.5 top-2.5 rounded-full bg-white/60/90 px-2 py-1 text-[9px] font-semibold text-gray-700 backdrop-blur dark:bg-gray-800/90 dark:text-gray-200">
                                 {{ $vehicle->type->name }}
                             </span>
                         </div>
@@ -247,7 +249,7 @@
 
             {{-- INFORMATION --}}
 
-            <div class="rounded-2xl bg-white dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                     <h2 class="text-base font-semibold text-gray-800 dark:text-white">
                         Informasi Lokasi Pengambilan
@@ -318,7 +320,7 @@
 
             {{-- DESCRIPTION --}}
 
-            <div class="rounded-2xl bg-white dark:bg-gray-700">
+            <div class="rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
                 <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                     <h2 class="text-base font-semibold text-gray-800 dark:text-white">
                         Tentang Lokasi Pengambilan
@@ -339,7 +341,7 @@
 
         {{-- MAP --}}
 
-        <div class="mt-6 overflow-hidden rounded-2xl bg-white dark:bg-gray-700">
+        <div class="mt-6 overflow-hidden rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
             <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                 <h2 class="text-base font-semibold text-gray-800 dark:text-white">
                     Lokasi pada Peta
@@ -357,7 +359,7 @@
 
         {{-- VEHICLE OWNERS --}}
 
-        <div class="mt-6 rounded-2xl bg-white dark:bg-gray-700">
+        <div class="mt-6 rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
             <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -418,7 +420,7 @@
 
                 {{-- STAFF PICKUP LOCATION --}}
 
-                <div class="rounded-2xl bg-white dark:bg-gray-700">
+                <div class="rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="text-base font-semibold text-gray-800 dark:text-white">
                             Staff Lokasi Pengambilan
@@ -460,7 +462,7 @@
 
                 {{-- USER ACTION --}}
 
-                <div class="rounded-2xl bg-white dark:bg-gray-700">
+                <div class="rounded-2xl bg-white/60 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-100 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="text-base font-semibold text-gray-800 dark:text-white">
                             Kendaraan Saya

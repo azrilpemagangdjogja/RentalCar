@@ -161,9 +161,9 @@
                                         <div class="flex items-center gap-4">
                                             <div
                                                 class="h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
-                                                @if ($item->vehicle_profile)
-                                                    <img src="{{ asset('storage/' . $item->vehicle_profile) }}"
-                                                        alt="{{ $item->vehicle_brand }} {{ $item->vehicle_model }}"
+                                                @if ($item->vehicle->profile)
+                                                    <img src="{{ asset('storage/' . $item->vehicle->profile) }}"
+                                                        alt="{{ $item->vehicle->brand }} {{ $item->vehicle->model }}"
                                                         class="h-full w-full object-cover">
                                                 @else
                                                     <div
@@ -180,14 +180,14 @@
 
                                             <div class="min-w-0">
                                                 <p class="truncate font-semibold text-gray-800 dark:text-white">
-                                                    {{ $item->vehicle_brand }} {{ $item->vehicle_model }}
+                                                    {{ $item->vehicle->brand }} {{ $item->vehicle->model }}
                                                 </p>
                                                 <p class="mt-1 text-xs text-gray-400">
-                                                    {{ $item->vehicle_type }} · {{ $item->vehicle_year }} ·
-                                                    {{ $item->vehicle_color }}
+                                                    {{ $item->vehicle->type->name }} · {{ $item->vehicle->year }} ·
+                                                    {{ $item->vehicle->color }}
                                                 </p>
                                                 <p class="mt-1 text-xs font-medium text-gray-500 dark:text-gray-300">
-                                                    {{ $item->vehicle_plate_number }}
+                                                    {{ $item->vehicle->plate_number }}
                                                 </p>
                                             </div>
                                         </div>
@@ -198,9 +198,9 @@
                                         <div class="flex items-center gap-3">
                                             <div
                                                 class="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
-                                                @if ($item->applicant_profile)
-                                                    <img src="{{ asset('storage/' . $item->applicant_profile) }}"
-                                                        alt="{{ $item->applicant_name }}"
+                                                @if ($item->applicant?->profile)
+                                                    <img src="{{ asset('storage/' . $item->applicant?->profile) }}"
+                                                        alt="{{ $item->applicant?->name }}"
                                                         class="h-full w-full object-cover">
                                                 @else
                                                     <div
@@ -217,10 +217,10 @@
 
                                             <div class="min-w-0">
                                                 <p class="truncate font-semibold text-gray-700 dark:text-gray-200">
-                                                    {{ $item->applicant_name }}
+                                                    {{ $item->applicant?->name }}
                                                 </p>
                                                 <p class="mt-1 truncate text-xs text-gray-400">
-                                                    {{ $item->applicant_email }}
+                                                    {{ $item->applicant?->email }}
                                                 </p>
                                             </div>
                                         </div>
@@ -244,14 +244,14 @@
                                     {{-- PICKUP LOCATION --}}
                                     <td class="px-6 py-5">
                                         <p class="max-w-[230px] truncate font-semibold text-gray-700 dark:text-gray-200">
-                                            {{ $item->location_name ?? 'Belum ditentukan' }}
+                                            {{ $item->pickupLocation->name ?? 'Belum ditentukan' }}
                                         </p>
                                         <p class="mt-1 max-w-[230px] truncate text-xs text-gray-400">
-                                            {{ $item->location_address ?? '-' }}
+                                            {{ $item->pickupLocation->address ?? '-' }}
                                         </p>
                                     </td>
 
-                                    {{-- DATE --}}
+                                    {{-- DATE --}}  
                                     <td class="px-6 py-5">
                                         <p class="text-gray-600 dark:text-gray-300">
                                             {{ $item->created_at }}
@@ -305,7 +305,7 @@
                                                 {{-- APPROVE --}}
                                                 <form action="{{ route('approval-join-vehicle.approve', $item->id) }}"
                                                     method="POST"
-                                                    onsubmit="return confirm('Terima {{ $item->vehicle_brand }} {{ $item->vehicle_model }} milik {{ $item->applicant_name }} di lokasi {{ $item->location_name }}?')">
+                                                    onsubmit="return confirm('Terima {{ $item->vehicle->brand }} {{ $item->vehicle->model }} milik {{ $item->applicant?->name }} di lokasi {{ $item->pickupLocation->name }}?')">
                                                     @csrf
                                                     @method('PATCH')
 
@@ -374,9 +374,9 @@
                         <div class="flex gap-4 border-b border-gray-200 dark:border-gray-600 pb-4">
 
                             <div class="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
-                                @if ($item->vehicle_profile)
-                                    <img src="{{ asset('storage/' . $item->vehicle_profile) }}"
-                                        alt="{{ $item->vehicle_brand }} {{ $item->vehicle_model }}"
+                                @if ($item->vehicle->profile)
+                                    <img src="{{ asset('storage/' . $item->vehicle->profile) }}"
+                                        alt="{{ $item->vehicle->brand }} {{ $item->vehicle->model }}"
                                         class="h-full w-full object-cover">
                                 @else
                                     <div
@@ -394,16 +394,16 @@
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="min-w-0">
                                         <h3 class="truncate font-semibold text-gray-800 dark:text-white">
-                                            {{ $item->vehicle_brand }} {{ $item->vehicle_model }}
+                                            {{ $item->vehicle->brand }} {{ $item->vehicle->model }}
                                         </h3>
 
                                         <p class="mt-1 text-xs text-gray-400 dark:text-gray-400">
-                                            {{ $item->vehicle_type }} · {{ $item->vehicle_year }} ·
-                                            {{ $item->vehicle_color }}
+                                            {{ $item->vehicle->type }} · {{ $item->vehicle->year }} ·
+                                            {{ $item->vehicle->color }}
                                         </p>
 
                                         <p class="mt-1 text-xs font-medium text-gray-500 dark:text-gray-300">
-                                            {{ $item->vehicle_plate_number }}
+                                            {{ $item->vehicle->plate_number }}
                                         </p>
                                     </div>
 
@@ -441,9 +441,9 @@
 
                             <div class=" flex items-center gap-2">
                                 <div class="h-7 w-7 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-600">
-                                    @if ($item->applicant_profile)
-                                        <img src="{{ asset('storage/' . $item->applicant_profile) }}"
-                                            alt="{{ $item->applicant_name }}" class="h-full w-full object-cover">
+                                    @if ($item->applicant?->profile)
+                                        <img src="{{ asset('storage/' . $item->applicant?->profile) }}"
+                                            alt="{{ $item->applicant?->name }}" class="h-full w-full object-cover">
                                     @else
                                         <div class="flex h-full w-full items-center justify-center text-gray-400">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -456,7 +456,7 @@
                                 </div>
 
                                 <p class="truncate font-semibold text-gray-700 dark:text-gray-200">
-                                    {{ $item->applicant_name }}
+                                    {{ $item->applicant?->name }}
                                 </p>
                             </div>
 
@@ -464,7 +464,7 @@
 
                             <div class="mt-1">
                                 <p class=" truncate font-semibold text-gray-700 dark:text-gray-200">
-                                    {{ $item->applicant_email }}
+                                    {{ $item->applicant?->email }}
                                 </p>
                             </div>
 
@@ -474,10 +474,10 @@
                         <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
                             <p class="text-xs text-gray-400 dark:text-gray-500">Pickup Location</p>
                             <p class="mt-1 truncate text-sm font-semibold text-gray-700 dark:text-gray-200">
-                                {{ $item->location_name ?? 'Belum ditentukan' }}
+                                {{ $item->pickupLocation->name ?? 'Belum ditentukan' }}
                             </p>
                             <p class="mt-1 truncate text-xs text-gray-400 dark:text-gray-400">
-                                {{ $item->location_address ?? '-' }}
+                                {{ $item->pickupLocation->address ?? '-' }}
                             </p>
                         </div>
 

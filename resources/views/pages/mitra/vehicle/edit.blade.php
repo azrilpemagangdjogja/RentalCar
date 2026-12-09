@@ -2,7 +2,7 @@
 @extends('layouts.admin')
 
 @section('content')
-
+    
     {{-- HEADER --}}
 
     <section class="mb-6">
@@ -39,7 +39,7 @@
 
                 {{-- VEHICLE PROFILE --}}
 
-                <section class="overflow-hidden rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="overflow-hidden rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Foto Kendaraan</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kelola foto utama yang ditampilkan kepada customer.</p>
@@ -49,7 +49,7 @@
                         <div class="min-w-0 flex-1">
                             <label for="profile" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Ganti Foto Kendaraan</label>
                             <input type="file" name="profile" id="profile" accept="image/*"
-                                class="w-full rounded-xl border border-gray-200 bg-white text-sm text-gray-600 file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-3 file:text-sm file:font-semibold file:text-gray-700 hover:file:bg-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-gray-600 dark:file:text-white">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 text-sm text-gray-600 file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-3 file:text-sm file:font-semibold file:text-gray-700 hover:file:bg-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-gray-600 dark:file:text-white">
                             @error('profile')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -60,7 +60,7 @@
 
                 {{-- VEHICLE INFORMATION --}}
 
-                <section class="mb-6 rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="mb-6 rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Data Kendaraan</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Informasi identitas kendaraan yang telah didaftarkan dan diverifikasi.</p>
@@ -104,7 +104,7 @@
                         <div class="mt-6 border-t border-gray-100 pt-5 dark:border-gray-600">
                             <p class="text-xs text-gray-400 dark:text-gray-500">Deskripsi Kendaraan</p>
                             <textarea name="description" rows="3"
-                                class="mt-2 w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+                                class="mt-2 w-full resize-none rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
                                 placeholder="Tambahkan deskripsi kendaraan">{{ old('description', $vehicle->description) }}</textarea>
                             @error('description')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
@@ -116,7 +116,7 @@
 
                 {{-- VEHICLE SPECIFICATION --}}
 
-                <section class="rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Spesifikasi Kendaraan</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Detail teknis kendaraan yang telah diverifikasi.</p>
@@ -147,7 +147,7 @@
 
                 {{-- VEHICLE DOCUMENTS --}}
 
-                <section class="rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Dokumen Kendaraan</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Dokumentasi kendaraan yang telah diserahkan saat pendaftaran.</p>
@@ -211,7 +211,7 @@
 
                 {{-- RENTAL SETTINGS --}}
 
-                <section class="rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Pengaturan Rental</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kelola harga dan ketersediaan kendaraan.</p>
@@ -225,7 +225,7 @@
                             <div class="relative">
                                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm text-gray-400">Rp</span>
                                 <input type="number" name="price_amount" id="price_amount" value="{{ old('price_amount', $vehicle->price_amount) }}" min="0"
-                                    class="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300">
+                                    class="w-full rounded-xl border border-gray-200 bg-white/60 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300">
                             </div>
                             @error('price_amount')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
@@ -239,7 +239,7 @@
                             <div class="relative">
                                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm text-gray-400">Rp</span>
                                 <input type="number" name="deposit_amount" id="deposit_amount" value="{{ old('deposit_amount', $vehicle->deposit_amount) }}" min="0"
-                                    class="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300">
+                                    class="w-full rounded-xl border border-gray-200 bg-white/60 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300">
                             </div>
                             @error('deposit_amount')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
@@ -254,7 +254,7 @@
                         <div>
                             <label for="status" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Status Kendaraan</label>
                             <select name="status" id="status"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
                                 <option value="Inactive" @selected(old('status', $vehicle->status) == 'Inactive')>Tidak Aktif</option>
                                 <option value="Active" @selected(old('status', $vehicle->status) == 'Active')>Aktif</option>
                             </select>
@@ -267,7 +267,7 @@
 
                 {{-- RENTAL DAYS --}}
 
-                <section class="rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                <section class="rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                     <div class="border-b border-gray-200 p-5 dark:border-gray-600 sm:p-6">
                         <h2 class="font-semibold text-gray-800 dark:text-white">Lama Rental</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Tentukan pilihan durasi sewa yang tersedia bagi customer.</p>
@@ -277,7 +277,7 @@
                             <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800">
                                 <input type="checkbox" name="days[]" value="{{ $day->id }}"
                                     @checked(in_array($day->id, old('days', $vehicle->vehicleTime->pluck('id')->toArray())))
-                                    class="h-4 w-4 rounded border-gray-300 text-gray-800 focus:ring-gray-800 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-200">
+                                    class="h-4 w-4 rounded border-gray-300 text-gray-800 focus:ring-gray-800 dark:border-gray-500 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-200">
                                 <span class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ $day->day }} Hari</span>
                             </label>
                         @endforeach
@@ -290,7 +290,7 @@
                 {{-- PICKUP LOCATION --}}
 
                 @if ($vehicle->pickupLocation)
-                    <section class="overflow-hidden rounded-2xl bg-white dark:border dark:border-gray-600 dark:bg-gray-700">
+                    <section class="overflow-hidden rounded-2xl bg-white/60 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                         <div class="p-5 sm:p-6">
                             <h2 class="font-semibold text-gray-800 dark:text-white">Lokasi Pengambilan</h2>
                             <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-200">{{ $vehicle->pickupLocation->name }}</p>
@@ -307,14 +307,14 @@
 
                 {{-- ACTION --}}
 
-                <section class="rounded-2xl bg-white p-5 dark:border dark:border-gray-600 dark:bg-gray-700 sm:p-6">
-                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-800 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-800/20 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">
+                <section class="rounded-2xl bg-white/60 p-5 dark:border dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-800 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-800/20 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m4.5 12.75 6 6 9-13.5"/>
                         </svg>
                         Simpan Perubahan
                     </button>
-                    <a href="{{ route('vehicle.index') }}" class="mt-3 flex w-full items-center justify-center rounded-xl border border-gray-200 bg-white px-5 py-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-600">
+                    <a href="{{ route('vehicle.index') }}" class="mt-3 flex w-full items-center justify-center rounded-xl border border-gray-200 bg-white/60 px-5 py-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-600">
                         Batal
                     </a>
                 </section>

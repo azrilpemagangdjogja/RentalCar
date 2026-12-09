@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\UserHistory;
 use Illuminate\Http\Request;
+use App\Models\Breadcrumb;
 
 class UserHistoryController extends Controller
 {

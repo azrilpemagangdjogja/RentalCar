@@ -176,6 +176,10 @@
                                 Superadmin
                             </option>
 
+                            <option value="Staff" class="bg-white text-gray-800 dark:bg-gray-800 dark:text-white" {{ old('role') === 'Staff' ? 'selected' : '' }}>
+                                Staff
+                            </option>
+
                         </select>
 
                         <p class="mt-2 text-xs leading-5 text-gray-400 dark:text-gray-500">
@@ -189,7 +193,7 @@
 
                     {{-- MITRA STATUS --}}
 
-                    <div>
+                    {{-- <div>
                         <label for="mitra_status" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                             Status Mitra
                         </label>
@@ -223,7 +227,7 @@
                         @error('mitra_status')
                             <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                         @enderror
-                    </div>
+                    </div> --}}
 
                 </div>
             </div>

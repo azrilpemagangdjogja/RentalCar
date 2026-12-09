@@ -90,7 +90,7 @@ class VehicleController extends Controller
         // dd($request);
         $user = auth()->user();
         $data = $request->validate([
-            "profile" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
+            "profile" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
             "brand" => "required",
             "model" => "required",
             "year" => "required",
@@ -104,14 +104,14 @@ class VehicleController extends Controller
             "price_amount" => "required",
             "deposit_amount" => "required",
             "type_id" => "required",
-            "front_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "left_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "back_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "right_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "odometer_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "stnk_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "selfie_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
-            "chassis_photo" => "required|image|mimes:jpg,jpeg,png,webp|max:2048",
+            "front_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "left_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "back_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "right_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "odometer_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "stnk_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "selfie_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
+            "chassis_photo" => "required|image|mimes:webp,jpg,jpeg,png|max:2048",
             "stnk_due_date" => "required|date",
         ]);
 
@@ -214,7 +214,7 @@ class VehicleController extends Controller
 
         $days = RentalTime::where('status', 'Active')->get();
         $vehicle = Vehicle::where("owner_id", $owner)->with('pickupLocation')->with('vehicleTime')->findOrFail($id);
-        $pickupLocations = PickupLocation::where("owner_id", $owner)->get();
+        $pickupLocations = PickupLocation::all();
         $types = VehicleType::where('status', 'Active')->get();
         return view("pages.mitra.vehicle.edit", compact(["vehicle", "pickupLocations", "types", "days"]));
     }

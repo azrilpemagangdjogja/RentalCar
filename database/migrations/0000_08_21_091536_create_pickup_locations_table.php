@@ -13,21 +13,25 @@ return new class extends Migration
     {
         Schema::create('pickup_locations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('owner_id')
-                ->nullable()
-                ->constrained('users')
-                ->cascadeOnDelete()
-                ->cascadeOnUpdate();
-
+            
             $table->string('name');
             $table->text('address');
             $table->decimal('latitude', 10,7);
             $table->decimal('longitude', 10,7);
             $table->text('description');
 
+
+            $table->enum('storage_enabled', ['Enable', 'Disable'])->default('Disable');
             $table->integer('max_vehicle')->default(0);
 
-            $table->enum('status', ['Inactive','Active'])->default('Active');
+            // $table->string('main_photo');
+            // $table->string('documentary_photo_1');
+            // $table->string('documentary_photo_2');
+            // $table->string('documentary_photo_3');
+            // $table->string('documentary_photo_4');
+
+
+            $table->enum('status', ['Inactive','Active'])->default('Inactive');
             $table->timestamps();
         });
     }

@@ -23,7 +23,7 @@ return new class extends Migration
                 ->constrained('pickup_locations')
                 ->nullOnUpdate()
                 ->nullOnDelete();
-
+            $table->enum('placement_type', ['Stored', 'HandoverOnly'])->default('HandoverOnly');
             $table->foreignId('type_id')
                 ->constrained('vehicle_types')
                 ->cascadeOnUpdate()

@@ -1,14 +1,17 @@
 <?php
 
 use App\Http\Controllers\AppIdentityController;
+use App\Http\Controllers\AppPaymentController;
 use App\Http\Controllers\ApprovalJoinVehicleController;
 use App\Http\Controllers\ApprovalVehicleDocument;
+use App\Http\Controllers\BreadcrumbController;
 use App\Http\Controllers\GetMitraIdentityPhotoController;
 use App\Http\Controllers\GetVehicleDocumentPhotoController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\LayoutsController;
 use App\Http\Controllers\MitraIdentityController;
 use App\Http\Controllers\UserHistoryController;
+use App\Http\Controllers\XenditController;
 use App\Http\Middleware\RoleMiddleware;
 use App\Http\Controllers\AuthController;
 use App\Models\LandingHero;
@@ -46,7 +49,7 @@ Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/authorized', [AuthController::class, 'authorized'])->name('authorized');
 Route::post('/registration', [AuthController::class, 'registration'])->name('registration');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
-Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::resource('user-history', UserHistoryController::class);
 Route::get('/message/{id}/create', [MessageController::class, 'create'])->name('message.create');
 Route::post('/message/{id}/new', [MessageController::class, 'new'])->name('message.new');
@@ -64,7 +67,9 @@ Route::middleware(['auth', 'role:User'])->group(function () {
     Route::get('/customer-dashboard', [LayoutsController::class, 'indexcustomer'])->name('customer.dashboard');
     Route::resource('vehicles', VehiclesController::class);
     Route::resource('transaction', TransactionController::class);
-    Route::get('search', [SearchController::class, 'customer'])->name('search.customer');
+    Route::post('/xendit/payment', [XenditController::class, 'payment'])->name('xendit.payment');
+    Route::post('/xendit/webhook', [XenditController::class, 'webhook'])->name('xendit.webhook');
+    Route::get('/search', [SearchController::class, 'customer'])->name('search.customer');
 
     // Cek Apakah dia sedang mengajukan mitra namun belum mengajukan kendaraan
     Route::middleware(['auth', 'has.approvement.mitra.hasnt.vehicle.approval'])->group(function () {
@@ -86,6 +91,11 @@ Route::middleware(['auth', 'mitra.verified'])->group(function () {
     });
 });
 
+// Fitur khusus staff
+Route::middleware(['auth', 'role:Staff'])->group(function () {
+    Route::get('/staff-dashboard', [LayoutsController::class, 'indexstaff'])->name('staff.dashboard');
+});
+
 // Fitur Khusus Admin & Superadmin
 Route::middleware(['auth', 'role:Admin,Superadmin'])->group(function () {
     Route::get('/admin-dashboard', [LayoutsController::class, 'index'])->name('admin.dashboard');
@@ -96,12 +106,15 @@ Route::middleware(['auth', 'role:Admin,Superadmin'])->group(function () {
     Route::get('/approval-mitra-identity-photo/{mitra}/{photo}', [GetMitraIdentityPhotoController::class, 'approval'])->name('approval-mitra-identity-photo');
     Route::get('/vehicle-document-photo/{vehicle}/{photo}', [GetVehicleDocumentPhotoController::class, 'document'])->name('vehicle-document-photo');
     Route::get('/approval-vehicle-document-photo/{vehicle}/{photo}', [GetVehicleDocumentPhotoController::class, 'approval'])->name('approval-vehicle-document-photo');
+    Route::resource('app-payment', AppPaymentController::class);
     Route::resource('app-identity', AppIdentityController::class);
     Route::resource('vehicle-type', VehicleTypeController::class);
     Route::resource('vehicle-transmission', VehicleTransmissionController::class);
     Route::resource('region-filter', RegionFilterController::class);
     Route::resource('rental-time', RentalTimeController::class);
     Route::resource('vehicle-admin', VehicleAdminController::class);
+    Route::resource('breadcrumb', BreadcrumbController::class);
+
     Route::resource('approval-mitra-identity', ApprovalMitraIdentityController::class);
     Route::patch('/approval-mitra-identity/{id}/approve', [ApprovalMitraIdentityController::class, 'approve'])->name('approval-mitra-identity.approve');
     Route::patch('/approval-mitra-identity/{id}/reject', [ApprovalMitraIdentityController::class, 'reject'])->name('approval-mitra-identity.reject');
@@ -109,7 +122,7 @@ Route::middleware(['auth', 'role:Admin,Superadmin'])->group(function () {
 
     Route::patch('/approval-vehicle/{id}/approve', [ApprovalVehicleController::class, 'approve'])->name('approval-vehicle.approve');
     Route::get('/approval-vehicle/{id}/rejection', [ApprovalVehicleController::class, 'rejection'])->name('approval-vehicle.rejection');
-    Route::patch('/approval-vehicle/{id}/reject', [ApprovalVehicleController::class, 'reject'])->name('approval-vehicle.reject');
+    Route::patch('/approval-vehicle/{id}/reject', [ApprovalVehicleController::class, 'reject'])->name('approval-vhhhhehicle.reject');
     Route::resource('approval-vehicle', ApprovalVehicleController::class);
 
     Route::patch('/approval-join-vehicle/{id}/approve', [ApprovalJoinVehicleController::class, 'approve'])->name('approval-join-vehicle.approve');

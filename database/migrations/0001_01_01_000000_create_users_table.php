@@ -17,7 +17,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('telp')->unique()->nullable();
             $table->string('profile')->nullable();
-            $table->enum('role', ['Superadmin','Admin','User'])->default('User');
+            $table->foreignId('pickup_location_id')
+                ->nullable()
+                ->constrained('pickup_locations')
+                ->nullOnUpdate()
+                ->nullOnDelete();
+            $table->enum('role', ['Superadmin','Admin', 'Staff', 'User'])->default('User');
             $table->enum('mitra_status', ['Unverified','Verified'])->default('Unverified');
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('last_login_at')->nullable();

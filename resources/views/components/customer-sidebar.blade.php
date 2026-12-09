@@ -1,143 +1,195 @@
-<!-- Simplicity is the essence of happiness. - Cedric Bledsoe -->
+<div class="min-h-screen md:flex">
 
-{{-- MOBILE DRAWER TOGGLE --}}
+    {{-- DESKTOP SIDEBAR --}}
 
-<input type="checkbox" id="mobile-drawer" class="peer hidden">
+    <aside
+        class="hidden 
+        {{-- rounded-r-lg --}}
+        overflow-y-auto scrollbar-none
+        w-56 shrink-0 flex-col justify-between border-r border-gray-200 bg-white/40 text-gray-800 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-50 md:flex">
 
-{{-- MOBILE DRAWER OVERLAY --}}
+        {{-- SIDEBAR HEADER --}}
 
-<div
-    class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300 peer-checked:pointer-events-auto peer-checked:opacity-100 md:hidden">
+        <section>
+            <div class="flex gap-4 h-16 shrink-0 items-center border-b border-gray-200 px-6 dark:border-gray-600">
+                <div
+                    class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-800 text-white dark:bg-gray-50 dark:text-gray-800">
+                    <x-icon.icon-car />
+                </div>
+                <span class="text-xl font-bold tracking-tight">
+                    RentalCar
+                </span>
+            </div>
 
-    {{-- OVERLAY --}}
+            {{-- SIDEBAR MENU --}}
 
-    <label for="mobile-drawer" class="absolute inset-0 bg-black/40"></label>
-</div>
+            <nav class="flex-1 overflow-y-auto scrollbar-thin px-4 py-5">
 
-{{-- MOBILE DRAWER --}}
+                {{-- DASHBOARD --}}
 
-<aside
-    class="pointer-events-none fixed left-0 top-0 z-[60] h-full w-72 -translate-x-full bg-gray-50 text-gray-800 shadow-xl transition-transform duration-300 peer-checked:pointer-events-auto peer-checked:translate-x-0 md:hidden dark:bg-gray-700 dark:text-gray-50">
+                {{-- <div class="mb-6">
 
-    {{-- DRAWER HEADER --}}
+                    <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-300">
+                        Dashboard
+                    </p>
 
-    <div class="flex h-16 items-center justify-between border-b border-gray-200 px-5 dark:border-gray-600">
+                    
 
-        <span class="text-lg font-bold tracking-tight">
-            RentalCar
-        </span>
+                </div> --}}
 
-        <label for="mobile-drawer"
-            class="flex cursor-pointer items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-600">
+                {{-- OPERASIONAL --}}
 
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                stroke="currentColor" class="h-5 w-5">
+                <div class=" flex flex-col gap-2">
 
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    {{-- <p
+                        class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-300">
+                        Operasional
+                    </p> --}}
 
-            </svg>
+                    <a href="{{ route('customer.dashboard') }}"
+                        class="{{ request()->routeIs('*.dashboard')
+                            ? 'flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500'
+                            : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
 
-        </label>
+                        <x-icon.icon-dashboard />
 
-    </div>
+                        <span>Dashboard</span>
 
-    {{-- DRAWER MENU --}}
+                    </a>
 
-    <nav class="flex-1 overflow-y-auto scrollbar-none px-3 py-4">
+                    <a href="{{ route('transaction.index') }}"
+                        class="{{ request()->routeIs('transaction.*')
+                            ? 'flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500'
+                            : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
 
-        {{-- DASHBOARD --}}
+                        <x-icon.icon-car />
 
-        <div class="mb-6">
-            <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-300">
-                Dashboard</p>
-            <a href="{{ route('customer.dashboard') }}"
-                class="{{ request()->routeIs('customer.dashboard') ? 'flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500' : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
-                <x-icon.icon-dashboard />
-                <span>Dashboard</span>
-            </a>
-        </div>
+                        <span>Kendaraan</span>
 
-        {{-- OPERATIONAL --}}
+                    </a>
 
-        <div class="mb-6">
-            <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-300">
-                Operasional</p>
-            <a href="{{ route('transaction.index') }}"
-                class="{{ request()->routeIs('transaction.index') ? 'flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500' : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
-                <x-icon.icon-car />
-                <span>Transaksi</span>
-            </a>
-        </div>
+                    <a href="#"
+                        class="mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600">
+
+                        <x-icon.icon-search />
+
+                        <span>Jelajahi</span>
+
+                    </a>
+
+                    <a href="{{ route('user-history.index') }}"
+                        class="{{ request()->routeIs('user-history.*')
+                            ? 'mt-1 flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500'
+                            : 'mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
+
+                        <x-icon.icon-history />
+
+                        <span>Riwayat</span>
+
+                    </a>
+
+                    <a href="#"
+                        class="{{ request()->routeIs('join-pickup-location.*')
+                            ? 'mt-1 flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500'
+                            : 'mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
+
+                        <x-icon.icon-location />
+
+                        <span>Lokasi</span>
+
+                    </a>
+
+                </div>
+
+                {{-- SIDEBAR ADS --}}
+
+                {{-- <div
+                    class="mt-12 relative mx-1 h-48 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-600">
+                    <img src="{{ asset('images/ads.png') }}" alt="Banner"
+                        class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 
+                    bg-gradient-to-t from-gray-800/60 via-gray-800/40 to-gray-800/10
+                    ">
+                    </div>
+                    <div
+                        class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4">
+                        <a
+                            class="shrink-0 rounded-xl bg-white px-2 py-2 text-xs font-semibold text-gray-800 transition hover:bg-gray-100">
+                            Kunjungi
+                        </a>
+                    </d>
+                </div> --}}
+
+            </nav>
+        </section>
+
+        {{-- SIDEBAR FOOTER --}}
+
+        <section class="border-t border-gray-200 px-4 py-4 dark:border-gray-600">
+            <div class="flex flex-col gap-1">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:text-gray-100 dark:hover:bg-gray-600">
+                    <x-icon.icon-settings />
+                    <span>Pengaturan</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:text-gray-100 dark:hover:bg-gray-600">
+                    <x-icon.icon-help />
+                    <span>Pusat Bantuan</span>
+                </a>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:text-gray-100 dark:hover:bg-gray-600">
+                        <x-icon.icon-logout />
+                        <span>Keluar</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </aside>
+
+    {{-- ANDROID BOTTOM NAVBAR --}}
+
+    <nav
+        class="fixed bottom-0 left-0 z-50 flex w-full items-center justify-around border-t border-gray-200 bg-gray-50 px-2 py-2 dark:border-gray-600 dark:bg-gray-700 md:hidden">
+
+        <a href="{{ route('customer.dashboard') }}"
+            class="{{ request()->routeIs('customer.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
+
+            <x-icon.icon-dashboard />
+            <span class="text-[10px] font-medium">Dashboard</span>
+
+        </a>
+
+        <a href="{{ route('transaction.index') }}"
+            class="{{ request()->routeIs('transaction.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
+
+            <x-icon.icon-car />
+            <span class="text-[10px] font-medium">Kendaraan</span>
+
+        </a>
+
+        <a href="{{ route('user-history.index') }}"
+            class="{{ request()->routeIs('user-history.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
+
+            <x-icon.icon-history />
+            <span class="text-[10px] font-medium">Riwayat</span>
+
+        </a>
+
+        <a href="{{ route('profile.show', auth()->id()) }}"
+            class="{{ request()->routeIs('profile.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
+
+            <div class="h-6 w-6 overflow-hidden rounded-full">
+                <img src="{{ auth()->user()->profile ? asset('storage/' . auth()->user()->profile) : 'images/default-profile.png' }}"
+                    alt="" class="h-full w-full object-cover">
+            </div>
+
+            <span class="text-[10px] font-medium">Profil</span>
+
+        </a>
 
     </nav>
-
-</aside>
-
-
-{{-- DESKTOP SIDEBAR --}}
-
-
-
-
-{{-- MOBILE BOTTOM NAVBAR --}}
-
-<nav
-    class="fixed bottom-0 rounded-t-xl left-0 right-0 z-50 flex h-16 items-center justify-around
-    border-t border-gray-200 bg-white px-2 backdrop-blur-sm
-    text-gray-700 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-50 md:hidden">
-
-    {{-- DASHBOARD --}}
-
-    <a href="{{ route('customer.dashboard') }}"
-        class="{{ request()->routeIs('customer.dashboard')
-            ? 'flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-800 text-white dark:bg-gray-600'
-            : 'flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl transition hover:bg-gray-100 dark:hover:bg-gray-600' }}">
-
-        <x-icon.icon-dashboard />
-
-        <span class="text-[10px]">Dashboard</span>
-    </a>
-
-    {{-- TRANSAKSI --}}
-
-    <a href="{{ route('transaction.index') }}"
-        class="{{ request()->routeIs('transaction.index')
-            ? 'flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-800 text-white dark:bg-gray-600'
-            : 'flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl transition hover:bg-gray-100 dark:hover:bg-gray-600' }}">
-
-        <x-icon.icon-car />
-
-        <span class="text-[10px]">Transaksi</span>
-    </a>
-
-    {{-- JELAJAHI --}}
-
-    <a href="#"
-        class="flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl transition hover:bg-gray-100 dark:hover:bg-gray-600">
-
-        <x-icon.icon-search />
-
-        <span class="text-[10px]">Jelajahi</span>
-    </a>
-
-    {{-- RIWAYAT --}}
-
-    <a href="{{ route('user-history.index') }}"
-        class="flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl transition hover:bg-gray-100 dark:hover:bg-gray-600">
-
-        <x-icon.icon-history />
-
-        <span class="text-[10px]">Riwayat</span>
-    </a>
-
-    {{-- FAVORIT --}}
-
-    <a href="#"
-        class="flex h-11 w-14 flex-col items-center justify-center gap-0.5 rounded-xl transition hover:bg-gray-100 dark:hover:bg-gray-600">
-
-        <x-icon.icon-heart />
-
-        <span class="text-[10px]">Favorit</span>
-    </a>
-
-</nav>
+</div>

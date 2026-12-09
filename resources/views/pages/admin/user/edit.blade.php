@@ -170,6 +170,10 @@
                                 Superadmin
                             </option>
 
+                            <option value="Staff" {{ old('role', $user->role) === 'Staff' ? 'selected' : '' }}>
+                                Staff
+                            </option>
+
                         </select>
 
                         @error('role')
@@ -179,7 +183,7 @@
 
                     {{-- MITRA STATUS --}}
 
-                    <div>
+                    {{-- <div>
                         <label for="mitra_status" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                             Status Mitra
                         </label>
@@ -212,7 +216,7 @@
                         @error('mitra_status')
                             <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                         @enderror
-                    </div>
+                    </div> --}}
 
                 </div>
             </div>

@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
+    
     {{-- HEADER --}}
     <section class="mb-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -32,7 +33,7 @@
 
     {{-- PICKUP LOCATION INFO --}}
 
-    <section class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+    <section class="mb-8 overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
         <div class="flex flex-col sm:flex-row">
             <div class="h-36 w-full shrink-0 p-2 sm:h-36 sm:w-56">
                 <iframe
@@ -102,11 +103,11 @@
 
                 {{-- DESKTOP TABLE --}}
                 <div
-                    class="hidden overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700 lg:block">
+                    class="hidden overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md lg:block">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[900px] text-left text-sm">
                             <thead
-                                class="border-b border-gray-200 bg-white text-xs uppercase text-gray-500 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-300">
+                                class="border-b border-gray-200 bg-white/60 text-xs uppercase text-gray-500 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-300">
                                 <tr>
                                     <th class="px-5 py-4 font-semibold">Kendaraan</th>
                                     <th class="w-[220px] px-5 py-4 font-semibold">Pemilik</th>
@@ -253,7 +254,7 @@
                 {{-- MOBILE CARD --}}
                 <div class="space-y-3 lg:hidden">
                     @forelse($vehicles as $item)
-                        <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700">
+                        <div class="rounded-2xl border border-gray-100 bg-white/60 p-4 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                             {{-- VEHICLE HEADER --}}
                             <div class="flex gap-4">
                                 <div class="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
@@ -358,7 +359,7 @@
                         </div>
                     @empty
                         <div
-                            class="rounded-2xl border border-gray-100 bg-white px-6 py-16 text-center dark:border-gray-600 dark:bg-gray-700">
+                            class="rounded-2xl border border-gray-100 bg-white/60 px-6 py-16 text-center dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                             <div class="flex flex-col items-center">
                                 <div
                                     class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400 dark:bg-gray-600 dark:text-gray-300">

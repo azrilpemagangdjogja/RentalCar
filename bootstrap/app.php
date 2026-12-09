@@ -23,6 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'mitra.vehicle.check' => MitraVehicleCheck::class,
             'has.approvement.mitra.hasnt.vehicle.approval' => HasApprovementMitraMiddleware::class,
         ]);
+
+        $middleware->validateCsrfTokens(except:[
+            'xendit/webhook',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

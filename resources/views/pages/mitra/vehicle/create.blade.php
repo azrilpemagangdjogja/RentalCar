@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('content')
-
+    
     {{-- HEADER --}}
 
     <section class="mb-6">
@@ -51,7 +51,7 @@
                 {{-- VEHICLE PROFILE --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -78,7 +78,7 @@
 
                         <div class="flex-1">
                             <input type="file" name="profile" id="profile" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:hover:file:bg-gray-200 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:hover:file:bg-gray-200 dark:file:text-gray-800">
 
                             <p class="mt-2 text-xs text-gray-400">
                                 JPG, PNG, atau JPEG. Maks. 2MB.
@@ -95,7 +95,7 @@
                 {{-- INFORMASI KENDARAAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -122,7 +122,7 @@
                             </label>
                             <input type="text" name="brand" id="brand" value="{{ old('brand') }}" required
                                 placeholder="Contoh: Toyota"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- MODEL --}}
@@ -134,7 +134,7 @@
                             </label>
                             <input type="text" name="model" id="model" value="{{ old('model') }}" required
                                 placeholder="Contoh: Avanza"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- PLAT NOMOR --}}
@@ -146,7 +146,7 @@
                             </label>
                             <input type="text" name="plate_number" id="plate_number" value="{{ old('plate_number') }}"
                                 required placeholder="Contoh: H 1234 AB"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm uppercase text-gray-800 outline-none transition placeholder:normal-case placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm uppercase text-gray-800 outline-none transition placeholder:normal-case placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- TIPE KENDARAAN --}}
@@ -157,7 +157,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <select name="type_id" id="type" required
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
                                 <option value="">Pilih tipe kendaraan</option>
                                 @foreach ($types as $type)
                                     <option value="{{ $type->id }}" @selected(old('type_id') == $type->id)>{{ $type->name }}
@@ -175,7 +175,7 @@
                             </label>
                             <input type="number" name="year" id="year" value="{{ old('year') }}" min="1900"
                                 max="{{ date('Y') }}" required placeholder="Contoh: 2024"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- WARNA --}}
@@ -185,7 +185,7 @@
                                 class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Warna</label>
                             <input type="text" name="color" id="color" value="{{ old('color') }}"
                                 placeholder="Contoh: Hitam"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- DESKRIPSI --}}
@@ -197,7 +197,7 @@
                             </label>
                             <textarea name="description" id="description" rows="4" required
                                 placeholder="Jelaskan kondisi atau informasi tambahan mengenai kendaraan..."
-                                class="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">{{ old('description') }}</textarea>
+                                class="w-full resize-y rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">{{ old('description') }}</textarea>
                         </div>
                     </div>
                 </section>
@@ -205,7 +205,7 @@
                 {{-- SPESIFIKASI --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-200 text-gray-700 dark:bg-gray-600 dark:text-gray-200">
@@ -232,7 +232,7 @@
                                 Bakar</label>
                             <input type="text" name="fuel_type" id="fuel_type" value="{{ old('fuel_type') }}"
                                 placeholder="Contoh: Pertalite"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- TRANSMISI --}}
@@ -241,7 +241,7 @@
                             <label for="transmission_id"
                                 class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Transmisi</label>
                             <select name="transmission_id" id="transmission_id" required
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
                                 <option value="">Pilih transmisi</option>
                                 @foreach ($transmissions as $transmission)
                                     <option value="{{ $transmission->id }}" @selected(old('transmission_id') == $transmission->id)>
@@ -259,7 +259,7 @@
                                 Mesin</label>
                             <input type="text" name="engine_capacity" id="engine_capacity"
                                 value="{{ old('engine_capacity') }}" placeholder="Contoh: 1500 cc"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
 
                         {{-- JUMLAH KURSI --}}
@@ -270,7 +270,7 @@
                                 Kursi</label>
                             <input type="number" name="seats" id="seats" value="{{ old('seats') }}"
                                 min="1" placeholder="Contoh: 7"
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
                     </div>
                 </section>
@@ -278,7 +278,7 @@
                 {{-- FOTO KENDARAAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -306,7 +306,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="front_photo" id="front_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('front_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -320,7 +320,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="left_photo" id="left_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('left_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -334,7 +334,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="right_photo" id="right_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('right_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -348,7 +348,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="back_photo" id="back_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('back_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -362,7 +362,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="odometer_photo" id="odometer_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             <p class="mt-2 text-xs text-gray-400 dark:text-gray-400">Pastikan angka kilometer pada odometer
                                 terlihat dengan jelas.</p>
                             @error('odometer_photo')
@@ -379,7 +379,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="selfie_photo" id="selfie_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('selfie_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -390,7 +390,7 @@
                 {{-- DOKUMEN KENDARAAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -416,7 +416,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="stnk_photo" id="stnk_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('stnk_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -432,7 +432,7 @@
                             </label>
                             <input type="date" name="stnk_due_date" id="stnk_due_date"
                                 value="{{ old('stnk_due_date') }}" required
-                                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
                             @error('stnk_due_date')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -446,7 +446,7 @@
                                 {{-- <span class="text-red-500">*</span> --}}
                             </label>
                             <input type="file" name="chassis_photo" id="chassis_photo" accept="image/*" required
-                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
+                                class="block w-full cursor-pointer rounded-xl border border-gray-300 bg-white/60 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-800 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white hover:file:bg-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:file:bg-white dark:file:hover:bg-gray-100 dark:file:text-gray-800">
                             @error('chassis_photo')
                                 <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
                             @enderror
@@ -462,7 +462,7 @@
                 {{-- PENGATURAN SEWA --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6">
                         <div
                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -486,7 +486,7 @@
                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm text-gray-400">Rp</span>
                             <input type="number" name="price_amount" id="price_amount"
                                 value="{{ old('price_amount') }}" min="0" placeholder="0"
-                                class="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
                         @error('price_amount')
                             <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
@@ -503,7 +503,7 @@
                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sm text-gray-400">Rp</span>
                             <input type="number" name="deposit_amount" id="deposit_amount"
                                 value="{{ old('deposit_amount') }}" min="0" placeholder="0"
-                                class="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                                class="w-full rounded-xl border border-gray-200 bg-white/60 py-3 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-gray-300 dark:focus:ring-white/10">
                         </div>
                         @error('deposit_amount')
                             <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
@@ -517,7 +517,7 @@
                             class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Status
                             Kendaraan</label>
                         <select name="status" id="status"
-                            class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
+                            class="w-full rounded-xl border border-gray-200 bg-white/60 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-gray-300 dark:focus:ring-white/10">
                             <option value="Active" @selected(old('status') === 'Active')>Aktif</option>
                             <option value="Inactive" @selected(old('status') === 'Inactive')>Tidak Aktif</option>
                         </select>
@@ -527,7 +527,7 @@
                 {{-- LAMA SEWA --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-6 flex items-start gap-4">
                         <div
                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-800">
@@ -547,10 +547,10 @@
                         <div class="grid grid-cols-2 gap-3">
                             @foreach ($days as $day)
                                 <label
-                                    class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 transition hover:border-gray-400 hover:bg-white dark:border-gray-600 dark:bg-gray-800 dark:hover:border-gray-400 dark:hover:bg-gray-700">
+                                    class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-white/60 p-3 transition hover:border-gray-400 hover:bg-white dark:border-gray-600 dark:bg-gray-800 dark:hover:border-gray-400 dark:hover:bg-gray-700">
                                     <input type="checkbox" name="days[]" value="{{ $day->id }}"
                                         @checked(in_array($day->id, old('days', [])))
-                                        class="h-4 w-4 rounded border-gray-300 text-gray-800 focus:ring-gray-800 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-gray-300">
+                                        class="h-4 w-4 rounded border-gray-300 text-gray-800 focus:ring-gray-800 dark:border-gray-500 dark:bg-gray-700/50 backdrop-blur-md dark:text-gray-200 dark:focus:ring-gray-300">
                                     <span class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ $day->day }}
                                         Hari</span>
                                 </label>
@@ -558,7 +558,7 @@
                         </div>
                     @else
                         <div
-                            class="rounded-xl border border-dashed border-gray-200 bg-white p-6 text-center dark:border-gray-600 dark:bg-gray-800">
+                            class="rounded-xl border border-dashed border-gray-200 bg-white/60 p-6 text-center dark:border-gray-600 dark:bg-gray-800">
                             <div
                                 class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-500 dark:bg-gray-600 dark:text-gray-300">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -580,8 +580,8 @@
                 {{-- AJUKAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
-                    <div class="mb-4 rounded-xl bg-white p-4 dark:bg-gray-800">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
+                    <div class="mb-4 rounded-xl bg-white/60 p-4 dark:bg-gray-800">
                         <p class="text-sm font-medium text-gray-700 dark:text-gray-200">Periksa kembali data sebelum
                             mengajukan kendaraan.</p>
                         <p class="mt-1 text-xs leading-5 text-gray-400 dark:text-gray-400">Kendaraan akan melalui proses
@@ -596,7 +596,7 @@
                         Ajukan Kendaraan
                     </button>
                     <a href="{{ route('vehicle.index') }}"
-                        class="mt-3 flex w-full items-center justify-center rounded-xl border border-gray-200 bg-white px-5 py-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-600">Batal</a>
+                        class="mt-3 flex w-full items-center justify-center rounded-xl border border-gray-200 bg-white/60 px-5 py-3.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-600">Batal</a>
                 </section>
             </div>
         </div>

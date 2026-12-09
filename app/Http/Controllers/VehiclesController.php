@@ -160,10 +160,18 @@ class VehiclesController extends Controller
     public function show(string $id)
     {
         $user = auth()->user();
-
-
+        if ($user->role !== "User"){
+            abort(403);
+        }
         $vehicle = Vehicle::with(['pickupLocation', 'type'])->findOrFail($id);
-        return view("pages.mitra.vehicle.show", compact(["vehicle", "user"]));
+
+        $recommendedVehicles = Vehicle::where('type_id', $vehicle->type_id)
+            ->where('id', '!=', $vehicle->id)
+            ->where('status', 'Active')
+            ->inRandomOrder()
+            ->take(3)
+            ->get();
+        return view("pages.customer.transaction.index", compact(["vehicle", "user", "recommendedVehicles"]));
     }
 
     /**

@@ -11,13 +11,15 @@ use App\Models\Message;
 
 class AuthController extends Controller
 {
-    public function login(){
+    public function login()
+    {
         return view("pages.login-register.login");
     }
-    public function authorized(Request $request){
+    public function authorized(Request $request)
+    {
         $credentials = $request->validate([
             'email' => 'required|email',
-            'password'=> 'required|min:8',
+            'password' => 'required|min:8',
         ]);
 
         if (Auth::attempt($credentials)) {
@@ -30,50 +32,57 @@ class AuthController extends Controller
 
             UserHistory::record(
                 "Login",
-                $user->name . " telah Login pada " . $user->last_login_at
+                $user->name . " telah Login pada " . $user->last_login_at,
+                $request
             );
-            
+
             if (auth()->user()->role == 'Admin' || auth()->user()->role == 'Superadmin') {
                 return redirect('admin-dashboard');
             } elseif (auth()->user()->mitra_status == 'Verified') {
                 return redirect('mitra-dashboard');
+            } elseif (auth()->user()->role == 'Staff') {
+                return redirect('staff-dashboard');
             } else {
                 return redirect('customer-dashboard');
             }
         }
 
-        return back()->with('error','email atau password salah');
+        return back()->with('error', 'email atau password salah');
     }
 
-    public function register(){
+    public function register()
+    {
         return view('pages.login-register.register');
     }
 
-    public function registration(Request $request){
+    public function registration(Request $request)
+    {
         $request->validate([
             'name' => 'required',
-            'email'=> 'required|email|unique:users,email',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
         ]);
         User::create([
-            'name'=> $request->name,
-            'email'=> $request->email,
+            'name' => $request->name,
+            'email' => $request->email,
             'password' => bcrypt($request->password),
         ]);
 
         UserHistory::record(
             "Register",
-            "Akun baru " . $request->name . " telah dibuat"
+            "Akun baru " . $request->name . " telah dibuat",
+            $request
         );
 
         return redirect('login');
     }
 
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         $user = auth()->user();
         UserHistory::record(
             "Logout",
-            $user->name . " telah Logout pada " . now()
+            $user->name . " telah Logout pada " . now(),
         );
         Auth::logout();
         $request->session()->invalidate();
@@ -81,7 +90,8 @@ class AuthController extends Controller
         return redirect('login');
     }
 
-    public function auth(){
-        
+    public function auth()
+    {
+
     }
 }

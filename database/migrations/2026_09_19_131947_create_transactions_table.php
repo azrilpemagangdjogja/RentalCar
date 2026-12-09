@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')
+            $table->foreignId('customer_id')
                 ->constrained('users')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
@@ -28,6 +28,9 @@ return new class extends Migration
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
             
+            $table->integer('total_price');
+            $table->enum('status', ['Pending', 'In Progress', 'Completed', 'Waiting', 'Cancelled', 'Rejected'])->default('Pending');
+
             $table->date('start_date');
             $table->date('end_date')->nullable();
             $table->timestamps();

@@ -18,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
     'telp',
     'role',
     'mitra_status',
+    'pickup_location_id',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -49,9 +50,9 @@ class User extends Authenticatable
         return $this->hasMany(ApprovalVehicle::class, 'owner_id');
     }
 
-    public function pickupLocations()
+    public function pickupLocation()
     {
-        return $this->hasMany(PickupLocation::class, 'owner_id');
+        return $this->belongsTo(PickupLocation::class, 'pickup_location_id');
     }
 
     public function mitraIdentity()
@@ -77,5 +78,13 @@ class User extends Authenticatable
 
     public function applicantVehicle(){
         return $this->hasMany(ApprovalVehicle::class, 'owner_id');
+    }
+
+    public function applicantJoinVehicle(){
+        return $this->hasMany(ApprovalJoinVehicle::class, 'applicant_id');
+    }
+
+    public function userHistory(){
+        return $this->hasMany(UserHistory::class, 'user_id');
     }
 }

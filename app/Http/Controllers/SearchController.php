@@ -11,7 +11,7 @@ class SearchController extends Controller
     public function customer(Request $request){
         $search = $request->search;
         $searchedVehicle = Vehicle::where('status', 'Active')
-        ->whereNotNull('pickup_location_id')
+        // ->whereNotNull('pickup_location_id')
         ->where(function ($query) use ($search){
             $query->where('deposit_amount','like','%'.$search.'%')
             ->orWhere("model",'LIKE' ,'%' . $search . '%')

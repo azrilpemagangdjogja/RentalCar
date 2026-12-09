@@ -18,13 +18,11 @@ return new class extends Migration
                 ->constrained('users')
                 ->nullOnDelete()
                 ->nullOnUpdate();
-            $table->string('user_name');
-            $table->string('user_email');
-            $table->string('user_telp')->nullable();
-            $table->string('user_profile')->nullable();
 
             $table->string('activity');
             $table->text('description');
+            $table->string('ip_address');
+            $table->string('user_agent');
             $table->timestamps();
         });
     }

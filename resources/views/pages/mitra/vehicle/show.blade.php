@@ -2,7 +2,6 @@
 
 @section('content')
     <section class="w-full">
-
         <section class="mb-6">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -12,7 +11,7 @@
                         penempatannya dengan mudah.</p>
                 </div>
                 <a href="{{ url()->previous() }}"
-                    class="flex w-full items-center justify-center rounded-xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white sm:w-auto">
+                    class="flex w-full items-center justify-center rounded-xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60 sm:w-auto">
                     Kembali
                 </a>
             </div>
@@ -22,7 +21,7 @@
 
         <section class="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div
-                class="col-span-2 row-span-2 h-64 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700 sm:h-[420px]">
+                class="col-span-2 row-span-2 h-64 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:h-[420px]">
                 @if ($vehicle->profile)
                     <img src="{{ asset('storage/' . $vehicle->profile) }}" alt="{{ $vehicle->brand }} {{ $vehicle->model }}"
                         class="h-full w-full object-cover">
@@ -35,7 +34,7 @@
                 @endif
             </div>
             <div
-                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700 sm:h-[207px]">
+                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:h-[207px]">
                 @if ($vehicle->vehicleDocument?->back_photo)
                     <img src="{{ asset('storage/' . $vehicle->vehicleDocument->back_photo) }}"
                         alt="Bagian belakang {{ $vehicle->brand }} {{ $vehicle->model }}"
@@ -46,7 +45,7 @@
                 @endif
             </div>
             <div
-                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700 sm:h-[207px]">
+                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:h-[207px]">
                 @if ($vehicle->vehicleDocument?->left_photo)
                     <img src="{{ asset('storage/' . $vehicle->vehicleDocument->left_photo) }}"
                         alt="Sisi kiri {{ $vehicle->brand }} {{ $vehicle->model }}" class="h-full w-full object-cover">
@@ -56,7 +55,7 @@
                 @endif
             </div>
             <div
-                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700 sm:h-[207px]">
+                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:h-[207px]">
                 @if ($vehicle->vehicleDocument?->right_photo)
                     <img src="{{ asset('storage/' . $vehicle->vehicleDocument->right_photo) }}"
                         alt="Sisi kanan {{ $vehicle->brand }} {{ $vehicle->model }}" class="h-full w-full object-cover">
@@ -66,7 +65,7 @@
                 @endif
             </div>
             <div
-                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700 sm:h-[207px]">
+                class="h-32 overflow-hidden rounded-2xl border border-gray-100 bg-gray-100 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:h-[207px]">
                 @if ($vehicle->vehicleDocument?->front_photo)
                     <img src="{{ asset('storage/' . $vehicle->vehicleDocument->front_photo) }}"
                         alt="{{ $vehicle->brand }} {{ $vehicle->model }}" class="h-full w-full object-cover">
@@ -79,7 +78,8 @@
 
         {{-- INFORMASI UTAMA --}}
 
-        <section class="mb-6 rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+        <section
+            class="mb-6 rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 sm:text-3xl">{{ $vehicle->brand }}
@@ -87,7 +87,7 @@
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
                         {{ $vehicle->description ?: 'Tidak ada deskripsi kendaraan.' }}</p>
                 </div>
-                {{-- <div class="shrink-0 rounded-2xl bg-gray-50 px-5 py-4 dark:bg-gray-600">
+                {{-- <div class="shrink-0 rounded-2xl bg-white/60 px-5 py-4 dark:bg-gray-700/50">
                     <p class="text-xs text-gray-500 dark:text-gray-300">Deposit</p>
                     <p class="mt-1 text-lg font-semibold text-gray-800 dark:text-gray-100">Rp
                         {{ number_format($vehicle->deposit_amount, 0, ',', '.') }}</p>
@@ -103,40 +103,40 @@
                 {{-- SPESIFIKASI --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <div class="mb-5">
                         <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Spesifikasi</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Informasi teknis kendaraan.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        {{-- <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        {{-- <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Tahun</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">{{ $vehicle->year }}</p>
                         </div> --}}
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Warna</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">{{ $vehicle->color }}</p>
                         </div>
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Nomor Polisi</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">{{ $vehicle->plate_number }}</p>
                         </div>
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Transmisi</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">
                                 {{ $vehicle->transmission->name ?: '-' }}</p>
                         </div>
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Bahan Bakar</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">{{ $vehicle->fuel_type ?: '-' }}
                             </p>
                         </div>
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Kapasitas Mesin</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">
                                 {{ $vehicle->engine_capacity ?: '-' }}</p>
                         </div>
-                        <div class="rounded-xl bg-gray-50 p-4 dark:bg-gray-600">
+                        <div class="rounded-xl p-4">
                             <p class="text-xs text-gray-500 dark:text-gray-300">Jumlah Kursi</p>
                             <p class="mt-1 font-medium text-gray-700 dark:text-gray-100">{{ $vehicle->seats ?: '-' }} kursi
                             </p>
@@ -147,7 +147,7 @@
                 {{-- TENTANG KENDARAAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Tentang Kendaraan</h2>
                     <p class="mt-3 text-sm leading-6 text-gray-500 dark:text-gray-300">
                         {{ $vehicle->description ?: 'Belum ada informasi tambahan mengenai kendaraan ini.' }}</p>
@@ -157,7 +157,7 @@
 
                 @if ($vehicle->pickup_location_id !== null)
                     <section
-                        class="overflow-hidden rounded-2xl border border-gray-100 bg-white dark:border-gray-600 dark:bg-gray-700">
+                        class="overflow-hidden rounded-2xl border border-gray-100 bg-white/60 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md">
                         <div class="p-5 sm:p-6">
                             <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Lokasi Pengambilan</h2>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $vehicle->pickupLocation?->name }}
@@ -165,7 +165,7 @@
                             <p class="mt-2 text-sm leading-5 text-gray-500 dark:text-gray-300">
                                 {{ $vehicle->pickupLocation?->address }}</p>
                         </div>
-                        <div class="h-64 w-full bg-gray-100 dark:bg-gray-600 sm:h-80">
+                        <div class="h-64 w-full bg-gray-100 dark:bg-gray-700/50 sm:h-80">
                             <iframe
                                 src="https://www.google.com/maps?q={{ $vehicle->pickupLocation?->latitude }},{{ $vehicle->pickupLocation?->longitude }}&output=embed"
                                 class="h-full w-full border-0" loading="lazy" allowfullscreen>
@@ -182,7 +182,7 @@
                             Anda belum bergabung dengan lokasi pengambilan mana pun.
                         </p>
                         <a href="{{ route('join-pickup-location.index') }}"
-                            class="inline-flex items-center gap-2 rounded-xl bg-gray-800 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">
+                            class="inline-flex items-center gap-2 rounded-xl bg-gray-800 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60">
                             {{-- <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                             </svg> --}}
@@ -197,7 +197,7 @@
                 {{-- RINGKASAN --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Ringkasan Kendaraan</h2>
                     <div class="mt-5 space-y-4">
                         <div
@@ -230,7 +230,7 @@
                 {{-- DOKUMENTASI --}}
 
                 <section
-                    class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                    class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                     <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Dokumentasi</h2>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Foto tambahan kendaraan.</p>
                     @if ($vehicle->vehicleDocument?->selfie_photo)
@@ -241,7 +241,7 @@
                         </div>
                     @else
                         <div
-                            class="mt-4 flex h-48 items-center justify-center rounded-2xl bg-gray-50 text-sm text-gray-400 dark:bg-gray-600 dark:text-gray-300">
+                            class="mt-4 flex h-48 items-center justify-center rounded-2xl bg-white/60 text-sm text-gray-400 dark:bg-gray-700/50 dark:text-gray-300">
                             Dokumentasi belum tersedia</div>
                     @endif
                 </section>
@@ -251,11 +251,11 @@
                 @if ($vehicle->owner_id == $user->id)
                 @else
                     <section
-                        class="rounded-2xl border border-gray-100 bg-white p-5 dark:border-gray-600 dark:bg-gray-700 sm:p-6">
+                        class="rounded-2xl border border-gray-100 bg-white/60 p-5 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md sm:p-6">
                         <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Pemilik Kendaraan</h2>
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Informasi pemilik kendaraan.</p>
                         <div class="mt-5 mb-3 pb-3 border-b border-gray-200 dark:border-gray-600 flex items-center gap-4">
-                            <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-600">
+                            <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700/50">
                                 @if ($vehicle->owner?->profile)
                                     <img src="{{ asset('storage/' . $vehicle->owner->profile) }}"
                                         alt="{{ $vehicle->owner->name }}" class="h-full w-full object-cover">
@@ -278,7 +278,7 @@
                             </div>
                         </div>
                         <a href="{{ route('profile.show', $vehicle->owner->id) }}"
-                            class="flex w-full items-center justify-center rounded-xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white sm:w-auto">
+                            class="flex w-full items-center justify-center rounded-xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 active:scale-[0.98] dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white/60 sm:w-auto">
                             Lihat Profil Pemilik
                         </a>
                     </section>

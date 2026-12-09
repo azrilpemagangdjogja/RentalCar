@@ -6,14 +6,6 @@
     <section class="mb-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                {{-- <div class="hidden sm:flex items-center gap-2 text-sm text-gray-400 dark:text-gray-400">
-                    <a href="#" class="transition hover:text-gray-700 dark:hover:text-gray-200">Operasional</a>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                        stroke="currentColor" class="h-4 w-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
-                    </svg>
-                    <span>History</span>
-                </div> --}}
                 <h1 class="mt-2 text-2xl font-bold tracking-tight text-gray-800 dark:text-white sm:text-3xl">
                     History Aktivitas
                 </h1>
@@ -173,9 +165,9 @@
                                     <div class="flex items-center gap-4">
                                         <div
                                             class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
-                                            @if ($item->user_profile)
-                                                <img src="{{ asset('storage/' . $item->user_profile) }}"
-                                                    alt="{{ $item->user_name }}" class="h-full w-full object-cover">
+                                            @if ($item->user->profile)
+                                                <img src="{{ asset('storage/' . $item->user->profile) }}"
+                                                    alt="{{ $item->user->name }}" class="h-full w-full object-cover">
                                             @else
                                                 <div
                                                     class="flex h-full w-full items-center justify-center text-gray-500 dark:text-gray-300">
@@ -191,10 +183,10 @@
 
                                         <div class="min-w-0">
                                             <p class="truncate font-semibold text-gray-800 dark:text-white">
-                                                {{ $item->user_name }}
+                                                {{ $item->user->name }}
                                             </p>
                                             <p class="mt-1 truncate text-xs text-gray-400 dark:text-gray-400">
-                                                {{ $item->user_email }}
+                                                {{ $item->user->email }}
                                             </p>
                                         </div>
                                     </div>
@@ -272,8 +264,8 @@
                 <div class="rounded-2xl border border-gray-100 bg-white p-4 dark:border-gray-600 dark:bg-gray-700">
                     <div class="flex gap-4">
                         <div class="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-600">
-                            @if ($item->user_profile)
-                                <img src="{{ asset('storage/' . $item->user_profile) }}" alt="{{ $item->user_name }}"
+                            @if ($item->user->profile)
+                                <img src="{{ asset('storage/' . $item->user->profile) }}" alt="{{ $item->user->name }}"
                                     class="h-full w-full object-cover">
                             @else
                                 <div
@@ -291,10 +283,10 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <h3 class="truncate font-semibold text-gray-800 dark:text-white">
-                                        {{ $item->user_name }}
+                                        {{ $item->user->name }}
                                     </h3>
                                     <p class="mt-1 truncate text-xs text-gray-400 dark:text-gray-400">
-                                        {{ $item->user_email }}
+                                        {{ $item->user->email }}
                                     </p>
                                 </div>
 

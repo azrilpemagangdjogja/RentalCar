@@ -25,9 +25,10 @@ class JoinPickupLocationController extends Controller
             abort(404);
         }
         $recommendedLocations = PickupLocation::where('status', 'Active')->withCount('vehicles')->get()
-            ->filter(function ($item) {
-                return $item->vehicle_count < $item->max_vehicle;
-            });
+            // ->filter(function ($item) {
+            //     return $item->vehicle_count < $item->max_vehicle;
+            // })
+        ;
 
         $area = $request->area;
         if (isset($area)) {
@@ -160,50 +161,45 @@ class JoinPickupLocationController extends Controller
 
         $vehicleCount = Vehicle::where('pickup_location_id', $pickupLocation)->count();
         $pickupLocations = PickupLocation::find($pickupLocation);
-        $owner = PickupLocation::with('owner')->find($pickupLocation);
-        if ($pickupLocations->max_vehicle <= $vehicleCount) {
-            return back()->withErrors('maks kendaraan sudah tercapai');
-        } else {
+        // $owner = PickupLocation::with('owner')->find($pickupLocation);
+        // if ($pickupLocations->max_vehicle <= $vehicleCount) {
+        //     return back()->withErrors('maks kendaraan sudah tercapai');
+        // } else {
             ApprovalJoinVehicle::create([
                 "applicant_id" => $user->id,
-                "applicant_name" => $user->name,
-                "applicant_email" => $user->email,
-                "applicant_profile" => $user->profile,
-                "applicant_telp" => $user->telp,
+                // "applicant_name" => $user->name,
+                // "applicant_email" => $user->email,
+                // "applicant_profile" => $user->profile,
+                // "applicant_telp" => $user->telp,
                 "vehicle_id" => $vehicle->id,
-                "vehicle_brand" => $vehicle->brand,
-                "vehicle_model" => $vehicle->model,
-                "vehicle_transmission" => $vehicle->transmission->name,
-                "vehicle_fuel_type" => $vehicle->fuel_type,
-                "vehicle_type" => $vehicle->type_id,
-                "vehicle_seats" => $vehicle->seats,
-                "vehicle_engine_capacity" => $vehicle->engine_capacity,
-                "vehicle_color" => $vehicle->color,
-                "vehicle_year" => $vehicle->year,
-                "vehicle_profile" => $vehicle->profile,
-                "vehicle_plate_number" => $vehicle->plate_number,
-                "vehicle_description" => $vehicle->description,
+                // "vehicle_brand" => $vehicle->brand,
+                // "vehicle_model" => $vehicle->model,
+                // "vehicle_transmission" => $vehicle->transmission->name,
+                // "vehicle_fuel_type" => $vehicle->fuel_type,
+                // "vehicle_type" => $vehicle->type_id,
+                // "vehicle_seats" => $vehicle->seats,
+                // "vehicle_engine_capacity" => $vehicle->engine_capacity,
+                // "vehicle_color" => $vehicle->color,
+                // "vehicle_year" => $vehicle->year,
+                // "vehicle_profile" => $vehicle->profile,
+                // "vehicle_plate_number" => $vehicle->plate_number,
+                // "vehicle_description" => $vehicle->description,
                 "location_id" => $pickupLocations->id,
-                "location_name" => $pickupLocations->name,
-                "location_address" => $pickupLocations->address,
-                "location_latitude" => $pickupLocations->latitude,
-                "location_longitude" => $pickupLocations->longitude,
-                "location_description" => $pickupLocations->description,
-                "owner_id" => $pickupLocations->owner->id,
-                "owner_name" => $pickupLocations->owner->name,
-                "owner_email" => $pickupLocations->owner->email,
-                "owner_telp" => $pickupLocations->owner->telp,
-                "owner_profile" => $pickupLocations->owner->profile,
+                // "location_name" => $pickupLocations->name,
+                // "location_address" => $pickupLocations->address,
+                // "location_latitude" => $pickupLocations->latitude,
+                // "location_longitude" => $pickupLocations->longitude,
+                // "location_description" => $pickupLocations->description,
                 "mitra_id" => $mitra->id,
-                "mitra_full_name" => $mitra->full_name,
-                "mitra_nik" => $mitra->nik,
+                // "mitra_full_name" => $mitra->full_name,
+                // "mitra_nik" => $mitra->nik,
             ]);
 
             UserHistory::record(
                 "Lokasi Pengambilan",
                 $user->name . " mengajukan kendaraannya " . $vehicle->brand . " " . $vehicle->model . " ke lokasi " . $pickupLocations->name
             );
-        }
+        // }
 
         return redirect()->route('join-pickup-location.veh', $pickupLocation);
     }
@@ -241,42 +237,42 @@ class JoinPickupLocationController extends Controller
             })
             ->firstOrFail();
         $pickupLocations = PickupLocation::where('id', $pickupLocation)->firstOrFail();
-        $owner = User::where('id', $pickupLocations->owner_id)->firstOrFail();
+        // $owner = User::where('id', $pickupLocations->owner_id)->firstOrFail();
 
 
         ApprovalJoinVehicle::create([
             'vehicle_id' => $vehicles->id,
-            'vehicle_brand' => $vehicles->brand,
-            'vehicle_model' => $vehicles->model,
-            'vehicle_transmission' => $vehicles->transmission->name,
-            'vehicle_engine_capacity' => $vehicles->engine_capacity,
-            'vehicle_seats' => $vehicles->seats,
-            'vehicle_fuel_type' => $vehicles->fuel_type,
-            'vehicle_color' => $vehicles->color,
-            'vehicle_profile' => $vehicles->profile,
-            'vehicle_plate_number' => $vehicles->plate_number,
-            'vehicle_type' => $vehicles->type->name,
-            'vehicle_year' => $vehicles->year,
-            'vehicle_description' => $vehicles->description,
+            // 'vehicle_brand' => $vehicles->brand,
+            // 'vehicle_model' => $vehicles->model,
+            // 'vehicle_transmission' => $vehicles->transmission->name,
+            // 'vehicle_engine_capacity' => $vehicles->engine_capacity,
+            // 'vehicle_seats' => $vehicles->seats,
+            // 'vehicle_fuel_type' => $vehicles->fuel_type,
+            // 'vehicle_color' => $vehicles->color,
+            // 'vehicle_profile' => $vehicles->profile,
+            // 'vehicle_plate_number' => $vehicles->plate_number,
+            // 'vehicle_type' => $vehicles->type->name,
+            // 'vehicle_year' => $vehicles->year,
+            // 'vehicle_description' => $vehicles->description,
             'applicant_id' => $user->id,
-            'applicant_name' => $user->name,
-            'applicant_email' => $user->email,
-            'applicant_telp' => $user->telp,
-            'applicant_profile' => $user->profile,
+            // 'applicant_name' => $user->name,
+            // 'applicant_email' => $user->email,
+            // 'applicant_telp' => $user->telp,
+            // 'applicant_profile' => $user->profile,
             'mitra_id' => $user->mitraIdentity->id,
-            'mitra_full_name' => $user->mitraIdentity->full_name,
-            'mitra_nik' => $user->mitraIdentity->nik,
+            // 'mitra_full_name' => $user->mitraIdentity->full_name,
+            // 'mitra_nik' => $user->mitraIdentity->nik,
             'location_id' => $pickupLocations->id,
-            'location_name' => $pickupLocations->name,
-            'location_address' => $pickupLocations->address,
-            'location_longitude' => $pickupLocations->longitude,
-            'location_latitude' => $pickupLocations->latitude,
-            'location_description' => $pickupLocations->description,
-            'owner_id' => $owner->id,
-            'owner_name' => $pickupLocations->name,
-            'owner_email' => $pickupLocations->email,
-            'owner_telp' => $pickupLocations->telp,
-            'owner_profile' => $pickupLocations->profile,
+            // 'location_name' => $pickupLocations->name,
+            // 'location_address' => $pickupLocations->address,
+            // 'location_longitude' => $pickupLocations->longitude,
+            // 'location_latitude' => $pickupLocations->latitude,
+            // 'location_description' => $pickupLocations->description,
+            // 'owner_id' => $owner->id,
+            // 'owner_name' => $pickupLocations->name,
+            // 'owner_email' => $pickupLocations->email,
+            // 'owner_telp' => $pickupLocations->telp,
+            // 'owner_profile' => $pickupLocations->profile,
             'category' => 'Out',
         ]);
 
