@@ -16,7 +16,7 @@
                 </div>
                 <input type="search" name="search" value="{{ request('search') }}"
                     placeholder="Cari merek, model, atau tipe kendaraan..."
-                    class="w-full rounded-2xl border border-gray-100 bg-white py-4 pl-12 pr-28 text-sm text-gray-800 outline-none transition placeholder:text-gray-500 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-white dark:placeholder:text-gray-400 dark:focus:border-gray-300 dark:focus:ring-white/10">
+                    class="w-full rounded-2xl border border-gray-100 bg-white py-4 pl-6 sm:pl-12 pr-28 text-sm text-gray-800 outline-none transition placeholder:text-gray-500 focus:border-gray-500 focus:ring-2 focus:ring-gray-800/10 dark:border-gray-600 dark:bg-gray-700/50 backdrop-blur-md dark:text-white dark:placeholder:text-gray-400 dark:focus:border-gray-300 dark:focus:ring-white/10">
                 <button type="submit"
                     class="absolute right-2 top-2 rounded-xl bg-gray-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white">Cari</button>
             </div>

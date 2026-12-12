@@ -36,6 +36,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\VehicleTransmissionController;
 use App\Http\Controllers\ApprovalVehicleController;
 use App\Http\Controllers\VehicleAdminController;
+use App\Http\Controllers\MyCartController;
 
 
 //Landing Page
@@ -66,10 +67,22 @@ Route::middleware(['auth', 'role:User'])->group(function () {
     Route::get('first-vehicle-create', [VehiclesController::class, 'create'])->name('first.vehicle.create');
     Route::get('/customer-dashboard', [LayoutsController::class, 'indexcustomer'])->name('customer.dashboard');
     Route::resource('vehicles', VehiclesController::class);
-    Route::resource('transaction', TransactionController::class);
+
+    Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
+    Route::get('/transaction/{vehicle}/ordering', [TransactionController::class, 'ordering'])->name('transaction.ordering');
+    Route::get('/transaction/{id}/user-ordering', [TransactionController::class, 'userOrdering'])->name('transaction.userOrdering');
+    Route::post('/transaction/{vehicle}/order', [TransactionController::class, 'order'])->name('transaction.order');
+    Route::get('/transaction/{id}/payment', [TransactionController::class, 'detailPayment'])->name('transaction.detailPayment');
+    Route::patch('/transaction/{id}/checkout', [TransactionController::class, 'checkout'])->name('transaction.checkout');
+
     Route::post('/xendit/payment', [XenditController::class, 'payment'])->name('xendit.payment');
     Route::post('/xendit/webhook', [XenditController::class, 'webhook'])->name('xendit.webhook');
+
     Route::get('/search', [SearchController::class, 'customer'])->name('search.customer');
+
+    Route::get('my-cart', [MyCartController::class, 'index'])->name('my-cart.index');
+    Route::post('my-cart/{vehicle}/add', [MyCartController::class, 'add'])->name('my-cart.add');
+    Route::delete('my-cart/{id}/delete', [MyCartController::class, 'delete'])->name('my-cart.delete');
 
     // Cek Apakah dia sedang mengajukan mitra namun belum mengajukan kendaraan
     Route::middleware(['auth', 'has.approvement.mitra.hasnt.vehicle.approval'])->group(function () {
@@ -88,12 +101,21 @@ Route::middleware(['auth', 'mitra.verified'])->group(function () {
         Route::post('/join-pickup-location/{pickupLocation}/addveh/{vehicle}', [JoinPickupLocationController::class, 'addveh'])->name('join-pickup-location.addveh');
         Route::patch('/join-pickup-location/{pickupLocation}/cancelveh/{vehicle}', [JoinPickupLocationController::class, 'cancelveh'])->name('join-pickup-location.cancelveh');
         Route::resource('join-pickup-location', JoinPickupLocationController::class);
+
+        Route::patch('/transaction/{id}/mitra-approval', [TransactionController::class, 'mitraApproval'])->name('transaction.mitraApproval');
+        Route::get('/transaction/{id}/mitra-ordering', [TransactionController::class, 'mitraOrdering'])->name('transaction.mitraOrdering');
     });
 });
 
 // Fitur khusus staff
 Route::middleware(['auth', 'role:Staff'])->group(function () {
     Route::get('/staff-dashboard', [LayoutsController::class, 'indexstaff'])->name('staff.dashboard');
+
+    Route::get('/staff/transaction', [TransactionController::class, 'staffIndex'])->name('transaction.staff.index');
+    Route::get('/transaction/{id}/staff-approving', [TransactionController::class, 'staffApproving'])->name('transaction.staffApproving');
+    Route::patch('/transaction/{id}/staff-approval', [TransactionController::class, 'staffApproval'])->name('transaction.staffApproval');
+    Route::patch('/transaction/{id}/not-coming/{user}', [TransactionController::class, 'notComing'])->name('transaction.notComing');
+    Route::get('/transaction/{id}/staff-ordering', [TransactionController::class, 'staffOrdering'])->name('transaction.staffOrdering');
 });
 
 // Fitur Khusus Admin & Superadmin
@@ -114,6 +136,10 @@ Route::middleware(['auth', 'role:Admin,Superadmin'])->group(function () {
     Route::resource('rental-time', RentalTimeController::class);
     Route::resource('vehicle-admin', VehicleAdminController::class);
     Route::resource('breadcrumb', BreadcrumbController::class);
+
+    Route::get('/admin/transaction', [TransactionController::class, 'adminIndex'])->name('transaction.admin.index');
+    Route::patch('/transaction/{id}/admin-approval', [TransactionController::class, 'adminApproval'])->name('transaction.adminApproval');
+    Route::get('/transaction/{id}/admin-ordering', [TransactionController::class, 'adminOrdering'])->name('transaction.adminOrdering');
 
     Route::resource('approval-mitra-identity', ApprovalMitraIdentityController::class);
     Route::patch('/approval-mitra-identity/{id}/approve', [ApprovalMitraIdentityController::class, 'approve'])->name('approval-mitra-identity.approve');

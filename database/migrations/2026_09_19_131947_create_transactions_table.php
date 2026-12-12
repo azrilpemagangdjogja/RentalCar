@@ -18,21 +18,43 @@ return new class extends Migration
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
 
+            $table->foreignId('mitra_id')
+                ->constrained('users')
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
+
+            $table->foreignId('violator_id')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete()
+                ->nullOnUpdate();
+
             $table->foreignId('vehicle_id')
                 ->constrained('vehicles')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
 
-            $table->foreignId('rental_time_id')
-                ->constrained('rental_times')
+            $table->foreignId('location_id')
+                ->constrained('pickup_locations')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
-            
-            $table->integer('total_price');
-            $table->enum('status', ['Pending', 'In Progress', 'Completed', 'Waiting', 'Cancelled', 'Rejected'])->default('Pending');
 
-            $table->date('start_date');
-            $table->date('end_date')->nullable();
+            $table->string('payment_photo')->nullable();
+            $table->string('coming_photo')->nullable();
+            $table->unsignedInteger('rental_time')->nullable();
+            $table->unsignedInteger('fee_amount');
+            $table->string('fee_type');
+            $table->string('fee_payer');
+            $table->string('fee_income');
+            $table->integer('rental_price');
+            $table->integer('total_price');
+            $table->integer('mitra_income');
+            $table->enum('status', ['Pending', 'Unpaid', 'In Progress', 'Completed', 'Waiting', 'Upcoming', 'Cancelled', 'Rejected', 'Expired', 'Awaiting Pickup', 'Awaiting Return', 'Not Coming', 'Not Return'])->default('Pending');
+            $table->timestamp('start_date')->nullable();
+            $table->timestamp('end_date')->nullable();
+            $table->text('rejected_reason')->nullable();
+            // $table->enum('message_sender', ['Sended', 'Unsended'])->default('Unsended');
+            // $table->date('end_date')->nullable();
             $table->timestamps();
         });
     }

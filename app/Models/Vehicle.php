@@ -55,4 +55,12 @@ class Vehicle extends Model
     public function approvalJoin(){
         return $this->hasOne(ApprovalJoinVehicle::class, 'vehicle_id');
     }
+
+    public function MyCart(){
+        return $this->hasMany(MyCart::class, 'vehicle_id');
+    }
+
+    public function transaction(){
+        return $this->hasMany(Transaction::class);
+    }
 }

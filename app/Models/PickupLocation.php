@@ -34,4 +34,8 @@ class PickupLocation extends Model
     public function ApprovalJoinVehicle(){
         return $this->hasMany(ApprovalJoinVehicle::class, 'location_id');
     }
+
+    public function transaction(){
+        return $this->hasMany(Transaction::class);
+    }
 }

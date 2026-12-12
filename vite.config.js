@@ -21,6 +21,7 @@ export default defineConfig({
         cors: true,
         hmr: {
             host: 'localhost',
+            // host: 'localhost',
         },
         watch: {
             ignored: ['**/storage/framework/views/**'],

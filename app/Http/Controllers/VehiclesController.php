@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\ApprovalVehicle;
+use App\Models\MyCart;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
@@ -164,14 +166,23 @@ class VehiclesController extends Controller
             abort(403);
         }
         $vehicle = Vehicle::with(['pickupLocation', 'type'])->findOrFail($id);
+        $availableTime = $vehicle->vehicleTime()->get();
+        $transactionCheck = Transaction::where('customer_id', $user->id)->where('vehicle_id', $vehicle->id)->where(function ($query){
+            $query->where('status', 'Pending')
+                ->orWhere('status', 'Waiting')
+                ->orWhere('status', 'In Progress')
+                ->orWhere('status', 'Unpaid');
+        })->exists();
+
+        $cartCheck = MyCart::where('user_id', $user->id)->where('vehicle_id', $vehicle->id)->exists();
 
         $recommendedVehicles = Vehicle::where('type_id', $vehicle->type_id)
             ->where('id', '!=', $vehicle->id)
             ->where('status', 'Active')
             ->inRandomOrder()
-            ->take(3)
+            ->take(5)
             ->get();
-        return view("pages.customer.transaction.index", compact(["vehicle", "user", "recommendedVehicles"]));
+        return view("pages.customer.vehicles.show", compact(['vehicle', 'user', 'recommendedVehicles', 'availableTime', 'cartCheck', 'transactionCheck']));
     }
 
     /**

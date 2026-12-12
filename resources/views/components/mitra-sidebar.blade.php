@@ -68,6 +68,17 @@
 
                     </a>
 
+                    <a href="{{ route('transaction.index') }}"
+                        class="{{ request()->routeIs('transaction.*')
+                            ? 'flex items-center gap-3 rounded-lg bg-gray-800 px-3 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-500'
+                            : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600' }}">
+
+                        <x-icon.icon-shopping-bag />
+
+                        <span>Transaksi</span>
+
+                    </a>
+
                     <a href="#"
                         class="mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition duration-200 hover:bg-gray-200 dark:hover:bg-gray-600">
 
@@ -154,47 +165,4 @@
         </section>
 
     </aside>
-
-    {{-- ANDROID BOTTOM NAVBAR --}}
-
-    <nav
-        class="fixed bottom-0 left-0 z-50 flex w-full items-center justify-around border-t border-gray-200 bg-gray-50 px-2 py-2 dark:border-gray-600 dark:bg-gray-700 md:hidden">
-
-        <a href="{{ route('mitra.dashboard') }}"
-            class="{{ request()->routeIs('mitra.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
-
-            <x-icon.icon-dashboard />
-            <span class="text-[10px] font-medium">Dashboard</span>
-
-        </a>
-
-        <a href="{{ route('vehicle.index') }}"
-            class="{{ request()->routeIs('vehicle.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
-
-            <x-icon.icon-car />
-            <span class="text-[10px] font-medium">Kendaraan</span>
-
-        </a>
-
-        <a href="{{ route('user-history.index') }}"
-            class="{{ request()->routeIs('user-history.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
-
-            <x-icon.icon-history />
-            <span class="text-[10px] font-medium">Riwayat</span>
-
-        </a>
-
-        <a href="{{ route('profile.show', auth()->id()) }}"
-            class="{{ request()->routeIs('profile.*') ? 'text-gray-800 dark:text-white' : 'text-gray-400 dark:text-gray-300' }} flex flex-1 flex-col items-center gap-1 py-1">
-
-            <div class="h-6 w-6 overflow-hidden rounded-full">
-                <img src="{{ auth()->user()->profile ? asset('storage/' . auth()->user()->profile) : 'images/default-profile.png' }}"
-                    alt="" class="h-full w-full object-cover">
-            </div>
-
-            <span class="text-[10px] font-medium">Profil</span>
-
-        </a>
-
-    </nav>
 </div>
